@@ -6,8 +6,8 @@ A mod centered around fighting bosses, with a focus on pattern-based attacks. En
 
 Currently features [red[]]6/7[[]] planned bosses in the campaign - Candor, Ardent & Argent, Pandemonium, Misanthrope, Nyx, and Alluvion.
 '''
-subtitle: v8-misanthrope-fix
-minGameVersion: 159
-version: v8-misanthrope-fix
+subtitle: v8-misanthrope-fix-2
+minGameVersion: 160.4
+version: v8-misanthrope-fix-2
 dependencies: [ ]
 hidden: false
