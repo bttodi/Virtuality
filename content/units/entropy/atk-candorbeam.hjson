@@ -1,0 +1,543 @@
+hideDatabase: true
+type: missile
+lifetime: 420
+health: 750
+speed: 0
+rotateSpeed: 0
+physics: false
+bounded: false
+faceTarget: false
+targetable: false
+hittable: false
+drawCell: false
+groundLayer: -1
+createScorch: false
+deathSound: none
+deathExplosionEffect: none
+clipSize: 1024
+weapons: [{
+	type: Weapon
+	reload: 9999
+	mirror: false
+	x: -128
+	shootY: 0
+	shootCone: 180
+	shootSound: explosionCleroi
+	alwaysShooting: true
+	predictTarget: false
+	xRand: 16
+	yRand: 90
+	shoot: {
+		firstShotDelay: 90
+		shots: 2
+		shotDelay: 120
+	}
+	bullet: {
+		type: BulletType
+		randomAngleOffset: 180
+		collides: false
+		lifetime: 0
+		speed: 0
+		hitEffect: none
+		despawnEffect: none
+		smokeEffect: none
+		shootEffect: none
+		fragBullets: 16
+		fragOffsetMin: 0
+		fragOffsetMax: 0
+		fragRandomSpread: 0
+		fragSpread: 22.5
+		fragVelocityMin: 1
+		fragBullet: {
+			type: BulletType
+			speed: 2
+			lifetime: 30
+			drag: 0.05
+			collidesTiles: false
+			despawnEffect: none
+			hitEffect: none
+			trailInterval: 1
+			trailEffect: {
+				type: ParticleEffect
+				particles: 2
+				lifetime: 30
+				sizeFrom: 4
+				colorFrom: 000000
+				colorTo: 000000
+				length: 4
+				layer: 117
+			}
+			fragBullets: 1
+			fragOffsetMin: 0
+			fragOffsetMax: 0
+			fragRandomSpread: 0
+			fragVelocityMin: 1
+			fragBullet: {
+				type: BulletType
+				speed: 0.5
+				lifetime: 120
+				drag: -0.03
+				collidesTiles: false
+				despawnEffect: none
+				hitEffect: none
+				trailInterval: 0.5
+				trailEffect: {
+					type: ParticleEffect
+					particles: 2
+					lifetime: 15
+					sizeFrom: 4
+					colorFrom: 000000
+					colorTo: 000000
+					length: 4
+					layer: 117
+				}
+			}
+		}
+	}
+}{
+	type: Weapon
+	reload: 9999
+	mirror: false
+	x: 128
+	shootY: 0
+	shootCone: 180
+	shootSound: explosionCleroi
+	alwaysShooting: true
+	predictTarget: false
+	xRand: 16
+	yRand: 90
+	shoot: {
+		firstShotDelay: 150
+		shots: 2
+		shotDelay: 120
+	}
+	bullet: {
+		type: BulletType
+		randomAngleOffset: 180
+		collides: false
+		lifetime: 0
+		speed: 0
+		hitEffect: none
+		despawnEffect: none
+		smokeEffect: none
+		shootEffect: none
+		fragBullets: 16
+		fragOffsetMin: 0
+		fragOffsetMax: 0
+		fragRandomSpread: 0
+		fragSpread: 22.5
+		fragVelocityMin: 1
+		fragBullet: {
+			type: BulletType
+			speed: 2
+			lifetime: 30
+			drag: 0.05
+			collidesTiles: false
+			despawnEffect: none
+			hitEffect: none
+			trailInterval: 1
+			trailEffect: {
+				type: ParticleEffect
+				particles: 2
+				lifetime: 30
+				sizeFrom: 4
+				colorFrom: 000000
+				colorTo: 000000
+				length: 4
+				layer: 117
+			}
+			fragBullets: 1
+			fragOffsetMin: 0
+			fragOffsetMax: 0
+			fragRandomSpread: 0
+			fragVelocityMin: 1
+			fragBullet: {
+				type: BulletType
+				speed: 0.5
+				lifetime: 120
+				drag: -0.03
+				collidesTiles: false
+				despawnEffect: none
+				hitEffect: none
+				trailInterval: 0.5
+				trailEffect: {
+					type: ParticleEffect
+					particles: 2
+					lifetime: 15
+					sizeFrom: 4
+					colorFrom: 000000
+					colorTo: 000000
+					length: 4
+					layer: 117
+				}
+			}
+		}
+	}
+}]
+parts: [{
+	type: RegionPart
+	outline: false
+	name: virtuality-candor
+	y: 64
+	xScl: 0
+	layer: 117.1
+	color: FFFFFF
+	moves: [{
+		gx: 1
+		progress: {
+			type: life
+			op: compress
+			start: 0.2
+			end: 0.2000000000001
+		}
+	}]
+}{
+	type: RegionPart
+	outline: false
+	name: virtuality-square
+	y: 64
+	xScl: 0
+	yScl: 16
+	layer: 117.5
+	color: 000000
+	colorTo: 00000000
+	progress: {
+		type: life
+		op: compress
+		start: 0.2
+		end: 0.35
+	}
+	moves: [{
+		gx: 12
+		progress: {
+			type: life
+			op: compress
+			start: 0.2
+			end: 0.2000000000001
+		}
+	}]
+}{
+	type: RegionPart
+	outline: false
+	name: virtuality-square
+	y: 64
+	xScl: 12
+	yScl: 16
+	layer: 117.5
+	color: 00000000
+	colorTo: 000000
+	progress: {
+		type: life
+		op: compress
+		start: 0.8
+		end: 0.9
+	}
+}{
+	type: RegionPart
+	outline: false
+	layer: -1
+	y: 64
+	moves: [{
+		gx: 1
+		gy: 1
+		progress: {
+			type: life
+			op: compress
+			start: 0
+			end: 0.2
+		}
+	}{
+		gx: 1
+		gy: 1
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0
+				end: 0.05
+			}{
+				op: curve
+				interp: circleOut
+			}]
+		}
+	}{
+		gx: 1
+		gy: 1
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0.1
+				end: 0.15
+			}{
+				op: curve
+				interp: circleOut
+			}]
+		}
+	}]
+	children: [{
+		type: RegionPart
+		outline: false
+		name: virtuality-diamond
+		xScl: 1
+		yScl: 0.25
+		layer: 116
+		color: FFFFFF
+	}{
+		type: RegionPart
+		outline: false
+		name: virtuality-diamond
+		xScl: 0.95
+		yScl: 0.2
+		layer: 117
+		color: 000000
+	}{
+		type: RegionPart
+		outline: false
+		name: virtuality-diamond
+		xScl: 0.25
+		yScl: 1
+		layer: 116
+		color: FFFFFF
+	}{
+		type: RegionPart
+		outline: false
+		name: virtuality-diamond
+		xScl: 0.2
+		yScl: 0.95
+		layer: 117
+		color: 000000
+	}]
+}{
+	type: RegionPart
+	outline: false
+	name: virtuality-square
+	color: FFFFFF
+	xScl: 1
+	yScl: 72
+	layer: 116
+	moves: [{
+		gx: 319
+		progress: {
+			type: life
+			op: compress
+			start: 0.175
+			end: 0.25
+		}
+	}]
+}{
+	type: RegionPart
+	outline: false
+	name: virtuality-square
+	color: 000000
+	xScl: 0.5
+	yScl: 72
+	layer: 117
+	moves: [{
+		gx: 17.5
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0.175
+				end: 0.25
+			}{
+				op: curve
+				interp: circleOut
+			}]
+		}
+	}{
+		gx: 202
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0.95
+				end: 1
+			}{
+				op: curve
+				interp: circleIn
+			}]
+		}
+	}]
+}{
+	type: RegionPart
+	outline: false
+	layer: -1
+	y: -512
+	moves: [{
+		y: 512
+		progress: {
+			type: life
+			op: compress
+			start: 0.175
+			end: 0.1750000000001
+		}
+	}{
+		y: -512
+		progress: {
+			type: life
+			op: compress
+			start: 0.9
+			end: 0.90000000001
+		}
+	}{
+		x: -30
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0.175
+				end: 0.25
+			}{
+				op: curve
+				interp: circleOut
+			}]
+		}
+	}]
+	children: [{
+		type: EffectSpawnerPart
+		height: 270
+		effectRot: 90
+		effectInterval: 1
+		effect: [{
+			type: ParticleEffect
+			particles: 2
+			lifetime: 30
+			length: 16
+			cone: 45
+			sizeFrom: 6
+			colorFrom: 000000
+			colorTo: 000000
+			layer: 117
+			sizeInterp: pow2In
+		}]
+	}]
+}{
+	type: RegionPart
+	outline: false
+	layer: -1
+	y: -512
+	moves: [{
+		y: 512
+		progress: {
+			type: life
+			op: compress
+			start: 0.175
+			end: 0.1750000000001
+		}
+	}{
+		y: -512
+		progress: {
+			type: life
+			op: compress
+			start: 0.9
+			end: 0.90000000001
+		}
+	}{
+		x: 30
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0.175
+				end: 0.25
+			}{
+				op: curve
+				interp: circleOut
+			}]
+		}
+	}]
+	children: [{
+		type: EffectSpawnerPart
+		height: 270
+		effectRot: 270
+		effectInterval: 1
+		effect: [{
+			type: ParticleEffect
+			particles: 2
+			lifetime: 30
+			length: 16
+			cone: 45
+			sizeFrom: 6
+			colorFrom: 000000
+			colorTo: 000000
+			layer: 117
+			sizeInterp: pow2In
+		}]
+	}]
+}{
+	type: RegionPart
+	outline: false
+	layer: -1
+	y: -512
+	moves: [{
+		y: 512
+		progress: {
+			type: life
+			op: compress
+			start: 0.25
+			end: 0.25000000001
+		}
+	}{
+		y: -512
+		progress: {
+			type: life
+			op: compress
+			start: 0.8
+			end: 0.8000000001
+		}
+	}]
+	children: [{
+		type: EffectSpawnerPart
+		y: 64
+		effectRandRot: 360
+		effectInterval: 1
+		effect: {
+			type: MultiEffect
+			effects: [{
+				type: ParticleEffect
+				particles: 1
+				lifetime: 15
+				layer: 117.2
+				sizeFrom: 8
+				length: 16
+				cone: 0
+				randLength: false
+			}{
+				type: ParticleEffect
+				particles: 1
+				lifetime: 15
+				layer: 117.3
+				sizeFrom: 6
+				length: 16
+				cone: 0
+				randLength: false
+				colorFrom: 000000
+				colorTo: 000000
+			}{
+				type: ParticleEffect
+				particles: 1
+				lifetime: 15
+				layer: 117.2
+				sizeFrom: 8
+				length: 16
+				cone: 0
+				randLength: false
+				baseRotation: 137.5
+			}{
+				type: ParticleEffect
+				particles: 1
+				lifetime: 15
+				layer: 117.3
+				sizeFrom: 6
+				length: 16
+				cone: 0
+				randLength: false
+				colorFrom: 000000
+				colorTo: 000000
+				baseRotation: 137.5
+			}]
+		}
+	}]
+}]

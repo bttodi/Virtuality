@@ -1,0 +1,399 @@
+// synthwall
+
+hideDatabase: true
+type: missile
+lifetime: 720
+health: 750
+speed: 0
+rotateSpeed: 0
+physics: false
+bounded: false
+faceTarget: false
+targetable: false
+hittable: false
+drawCell: false
+groundLayer: -1
+createScorch: false
+deathSound: none
+deathExplosionEffect: none
+clipSize: 1024
+weapons: [{
+	type: Weapon
+	mirror: false
+	reload: 3
+	x: 0
+	y: -64
+	shootY: 0
+	shootCone: 180
+	shootSound: none
+	alwaysShooting: true
+	predictTarget: false
+	baseRotation: -90
+	shoot: {
+		type: ShootAlternate
+		shots: 32
+		barrels: 32
+		spread: 4
+	}
+	bullet: {
+		type: RailBulletType
+		ignoreSpawnAngle: true
+		collidesTiles: false
+		length: 256
+		shootEffect: none
+		smokeEffect: none
+		pierceEffect: none
+		spawnBullets: [{
+			type: RailBulletType
+			angleOffset: 180
+			collidesTiles: false
+			length: 256
+			shootEffect: none
+			smokeEffect: none
+			pierceEffect: none
+		}]
+	}
+}]
+parts: [{
+	type: RegionPart
+	name: virtuality-square
+	outline: false
+	layer: 115
+	blending: additive
+	color: FFD37FBF
+	xScl: 160
+	yScl: 0.25
+}{
+	type: RegionPart
+	name: virtuality-square
+	outline: false
+	layer: 115
+	blending: additive
+	color: FFD37FBF
+	y: -120
+	xScl: 0.25
+	yScl: 60
+}{
+	type: RegionPart
+	name: virtuality-gradient
+	outline: false
+	layer: 115
+	blending: additive
+	color: FFD37F3F
+	y: -32
+	xScl: 10
+	yScl: -1
+}
+// LEFT SIDE
+{
+	type: RegionPart
+	layer: -1
+	x: -40
+	rotation: 135
+	children: [{
+		type: RegionPart
+		name: virtuality-square
+		outline: false
+		layer: 115
+		blending: additive
+		color: FFD37FBF
+		y: 120
+		xScl: 0.25
+		yScl: 60
+	}]
+}{
+	type: RegionPart
+	layer: -1
+	x: -80
+	rotation: 116.5650512
+	children: [{
+		type: RegionPart
+		name: virtuality-square
+		outline: false
+		layer: 115
+		blending: additive
+		color: FFD37FBF
+		y: 120
+		xScl: 0.25
+		yScl: 60
+	}]
+}{
+	type: RegionPart
+	layer: -1
+	x: -120
+	rotation: 108.4349488
+	children: [{
+		type: RegionPart
+		name: virtuality-square
+		outline: false
+		layer: 115
+		blending: additive
+		color: FFD37FBF
+		y: 120
+		xScl: 0.25
+		yScl: 60
+	}]
+}{
+	type: RegionPart
+	layer: -1
+	x: -160
+	rotation: 104.0362435
+	children: [{
+		type: RegionPart
+		name: virtuality-square
+		outline: false
+		layer: 115
+		blending: additive
+		color: FFD37FBF
+		y: 120
+		xScl: 0.25
+		yScl: 60
+	}]
+}{
+	type: RegionPart
+	layer: -1
+	x: -200
+	rotation: 101.3099325
+	children: [{
+		type: RegionPart
+		name: virtuality-square
+		outline: false
+		layer: 115
+		blending: additive
+		color: FFD37FBF
+		y: 120
+		xScl: 0.25
+		yScl: 60
+	}]
+}
+// RIGHT SIDE
+{
+	type: RegionPart
+	layer: -1
+	x: 40
+	rotation: -135
+	children: [{
+		type: RegionPart
+		name: virtuality-square
+		outline: false
+		layer: 115
+		blending: additive
+		color: FFD37FBF
+		y: 120
+		xScl: 0.25
+		yScl: 60
+	}]
+}{
+	type: RegionPart
+	layer: -1
+	x: 80
+	rotation: -116.5650512
+	children: [{
+		type: RegionPart
+		name: virtuality-square
+		outline: false
+		layer: 115
+		blending: additive
+		color: FFD37FBF
+		y: 120
+		xScl: 0.25
+		yScl: 60
+	}]
+}{
+	type: RegionPart
+	layer: -1
+	x: 120
+	rotation: -108.4349488
+	children: [{
+		type: RegionPart
+		name: virtuality-square
+		outline: false
+		layer: 115
+		blending: additive
+		color: FFD37FBF
+		y: 120
+		xScl: 0.25
+		yScl: 60
+	}]
+}{
+	type: RegionPart
+	layer: -1
+	x: 160
+	rotation: -104.0362435
+	children: [{
+		type: RegionPart
+		name: virtuality-square
+		outline: false
+		layer: 115
+		blending: additive
+		color: FFD37FBF
+		y: 120
+		xScl: 0.25
+		yScl: 60
+	}]
+}{
+	type: RegionPart
+	layer: -1
+	x: 200
+	rotation: -101.3099325
+	children: [{
+		type: RegionPart
+		name: virtuality-square
+		outline: false
+		layer: 115
+		blending: additive
+		color: FFD37FBF
+		y: 120
+		xScl: 0.25
+		yScl: 60
+	}]
+}
+// HA O MUKIDASHITE
+{
+	type: RegionPart
+	name: virtuality-square
+	outline: false
+	layer: 115
+	blending: additive
+	color: FFD37FBF
+	xScl: 160
+	yScl: 0.25
+	moves: [{
+		y: -128
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 90
+			}{
+				op: curve
+				interp: pow3In
+			}]
+		}
+	}]
+}{
+	type: RegionPart
+	name: virtuality-square
+	outline: false
+	layer: 115
+	blending: additive
+	color: FFD37FBF
+	xScl: 160
+	yScl: 0.25
+	moves: [{
+		y: -128
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 15
+			}{
+				op: loop
+				time: 90
+			}{
+				op: curve
+				interp: pow3In
+			}]
+		}
+	}]
+}{
+	type: RegionPart
+	name: virtuality-square
+	outline: false
+	layer: 115
+	blending: additive
+	color: FFD37FBF
+	xScl: 160
+	yScl: 0.25
+	moves: [{
+		y: -128
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 30
+			}{
+				op: loop
+				time: 90
+			}{
+				op: curve
+				interp: pow3In
+			}]
+		}
+	}]
+}{
+	type: RegionPart
+	name: virtuality-square
+	outline: false
+	layer: 115
+	blending: additive
+	color: FFD37FBF
+	xScl: 160
+	yScl: 0.25
+	moves: [{
+		y: -128
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 45
+			}{
+				op: loop
+				time: 90
+			}{
+				op: curve
+				interp: pow3In
+			}]
+		}
+	}]
+}{
+	type: RegionPart
+	name: virtuality-square
+	outline: false
+	layer: 115
+	blending: additive
+	color: FFD37FBF
+	xScl: 160
+	yScl: 0.25
+	moves: [{
+		y: -128
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 60
+			}{
+				op: loop
+				time: 90
+			}{
+				op: curve
+				interp: pow3In
+			}]
+		}
+	}]
+}{
+	type: RegionPart
+	name: virtuality-square
+	outline: false
+	layer: 115
+	blending: additive
+	color: FFD37FBF
+	xScl: 160
+	yScl: 0.25
+	moves: [{
+		y: -128
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 75
+			}{
+				op: loop
+				time: 90
+			}{
+				op: curve
+				interp: pow3In
+			}]
+		}
+	}]
+}]

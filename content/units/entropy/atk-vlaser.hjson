@@ -1,0 +1,987 @@
+hideDatabase: true
+type: missile
+lifetime: 480
+health: 750
+speed: 0
+rotateSpeed: 0
+physics: false
+bounded: false
+faceTarget: false
+targetable: false
+hittable: false
+drawCell: false
+groundLayer: -1
+createScorch: false
+deathSound: none
+deathExplosionEffect: none
+clipSize: 1024
+weapons: [{
+	type: Weapon
+	mirror: false
+	reload: 120
+	x: 0
+	y: -192
+	shootY: 0
+	shootCone: 180
+	shootSound: none
+	alwaysShooting: true
+	predictTarget: false
+	xRand: 96
+	shoot: {
+		type: ShootAlternate
+		shots: 6
+		barrels: 6
+		spread: 64
+	}
+	bullet: {
+		type: BulletType
+		ignoreSpawnAngle: true
+		collides: false
+		lifetime: 0
+		shootEffect: none
+		smokeEffect: none
+		despawnEffect: none
+		hitEffect: none
+		spawnBullets: [{
+			type: BulletType
+			angleOffset: 90
+			randomAngleOffset: 15
+			drawSize: 1024
+			keepVelocity: false
+			lifetime: 160
+			collidesTiles: false
+			speed: 0
+			shootEffect: none
+			smokeEffect: none
+			hitEffect: none
+			despawnEffect: none
+			spawnBullets: [{
+				type: BulletType
+				speed: 0
+				collides: false
+				lifetime: 130
+				shootEffect: none
+				smokeEffect: none
+				despawnEffect: {
+					type: SoundEffect
+					effect: none
+					sound: shootConquer
+					minVolume: 3
+					maxVolume: 3
+					minPitch: 1.8
+					maxPitch: 2
+				}
+				hitEffect: none
+				fragBullets: 1
+				fragRandomSpread: 0
+				fragOffsetMin: 0
+				fragOffsetMax: 0
+				fragBullet: {
+					type: RailBulletType
+					collides: false
+					length: 1024
+					pierceEffect: none
+					pointEffectSpace: 4
+					pointEffect: {
+						type: ParticleEffect
+						particles: 1
+						colorFrom: FFFFFF
+						colorTo: FF7F00
+						lifetime: 120
+						length: 32
+						sizeFrom: 1
+						interp: circleOut
+					}
+				}
+			}{
+				type: BulletType
+				collides: false
+				speed: 0
+				lifetime: 130
+				hitEffect: none
+				despawnEffect: none
+				fragBullets: 1
+				fragRandomSpread: 0
+				fragVelocityMin: 1
+				fragOffsetMin: 0
+				fragOffsetMax: 0
+				fragBullet: {
+					type: BulletType
+					collides: false
+					speed: 16
+					lifetime: 20
+					hitEffect: none
+					despawnEffect: none
+					bulletInterval: 6
+					intervalBullet: {
+						type: BulletType
+						collidesTiles: false
+						hitSize: 4
+						speed: 0.5
+						drag: -0.025
+						lifetime: 120
+						hitEffect: none
+						despawnEffect: none
+						parts: [{
+							type: RegionPart
+							outline: false
+							layer: 115
+							name: virtuality-gradient
+							xScl: 0.015625
+							yScl: 0
+							color: FFD37F7F
+							moves: [{
+								gy: 1.5
+								y: 48
+								progress: life
+							}]
+						}{
+							type: RegionPart
+							outline: false
+							layer: 115
+							name: virtuality-flare3
+							blending: additive
+							xScl: 0.25
+							yScl: 0.25
+							color: FFD37F
+							moves: [{
+								rot: 360
+								progress: {
+									type: time
+									op: loop
+									time: 6.7
+								}
+							}]
+						}{
+							type: EffectSpawnerPart
+							effectInterval: 1
+							useProgress: false
+							width: 6
+							effect: {
+								type: MultiEffect
+								effects: [{
+									type: ParticleEffect
+									lifetime: 12
+									particles: 1
+									length: -24
+									cone: 0
+									widthFrom: 3
+									widthTo: 3
+									colorFrom: FEB380
+									colorTo: FEB380
+									sizeFrom: 1
+									sizeTo: 0
+									layer: 89.2
+									interp: pow2Out
+									sizeInterp: linear
+								}]
+							}
+						}]
+						bulletInterval: 1
+						intervalRandomSpread: 0
+						intervalBullet: {
+							type: BulletType
+							keepVelocity: false
+							collides: false
+							despawnEffect: none
+							hitEffect: none
+							shootEffect: none
+							smokeEffect: none
+							speed: 0
+							lifetime: 15
+							absorbable: false
+							reflectable: false
+							hittable: false
+							parts: [{
+								type: RegionPart
+								outline: false
+								name: circle-shadow
+								layer: 91
+								blending: additive
+								xScl: 0.15
+								yScl: 0.5
+								y: -4
+								color: FEB3803F
+								colorTo: FEB38000
+								progress: life
+								moves: [{
+									gx: -0.075
+									gy: -0.25
+									progress: life
+								}]
+							}{
+								type: RegionPart
+								outline: false
+								name: circle-shadow
+								layer: 91
+								blending: additive
+								xScl: 0.15
+								yScl: 0.5
+								color: FFD37F00
+								colorTo: FFD37F7F
+								progress: {
+									type: life
+									op: compress
+									start: 0
+									end: 0.1
+								}
+								moves: [{
+									gx: -0.15
+									gy: -0.5
+									progress: {
+										type: life
+										op: compress
+										start: 0
+										end: 0.25
+									}
+								}]
+							}]
+							spawnBullets: [{
+								type: BulletType
+								createChance: 0.2
+								randomAngleOffset: 180
+								collides: false
+								despawnEffect: none
+								hitEffect: none
+								speed: 1
+								drag: 0.05
+								lifetime: 60
+								weaveScale: 30
+								weaveMag: 3
+								parts: [{
+									type: RegionPart
+									outline: false
+									name: circle
+									xScl: 0.025
+									yScl: 0.025
+									color: F59453
+									colorTo: F5945300
+									blending: additive
+									layer: 115
+									rotation: 90
+									progress: {
+										type: life
+										op: compress
+										start: 0.5
+										end: 1
+									}
+								}]
+							}]
+						}
+					}
+				}
+			}]
+			bulletInterval: 2
+			intervalDelay: 130
+			intervalRandomSpread: 0
+			intervalBullet: {
+				type: RailBulletType
+				damage: 5
+				pierce: true
+				collidesTiles: false
+				speed: 0
+				length: 1024
+				pierceEffect: none
+				spawnBullets: [{
+					type: BulletType
+					collides: false
+					lifetime: 0
+					shootEffect: none
+					smokeEffect: none
+					despawnEffect: none
+					hitEffect: none
+					fragBullets: 1
+					fragRandomSpread: 0
+					fragAngle: 90
+					fragOffsetMin: 4
+					fragOffsetMax: 4
+					fragBullet: {
+						type: RailBulletType
+						angleOffset: -90
+						damage: 5
+						pierce: true
+						collidesTiles: false
+						speed: 0
+						length: 1024
+						pierceEffect: none
+					}
+				}{
+					type: BulletType
+					collides: false
+					lifetime: 0
+					shootEffect: none
+					smokeEffect: none
+					despawnEffect: none
+					hitEffect: none
+					fragBullets: 1
+					fragRandomSpread: 0
+					fragAngle: -90
+					fragOffsetMin: 4
+					fragOffsetMax: 4
+					fragBullet: {
+						type: RailBulletType
+						angleOffset: 90
+						damage: 5
+						pierce: true
+						collidesTiles: false
+						speed: 0
+						length: 1024
+						pierceEffect: none
+					}
+				}]
+			}
+			parts: [{
+				type: RegionPart
+				name: virtuality-gradient
+				color: FFA53F00
+				colorTo: FFA53F
+				outline: false
+				layer: 94
+				blending: additive
+				xScl: 0.125
+				yScl: 2
+				y: 64
+				progress: {
+					type: life
+					ops: [{
+						op: compress
+						start: 0
+						end: 0.8125
+					}]
+				}
+				originY: -32
+				moves: [{
+					y: 64
+					gy: 2
+					progress: {
+						type: life
+						op: curve
+						interp: circleOut
+					}
+				}{
+					gx: -0.125
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 0.8125001
+						}]
+					}
+				}]
+			}{
+				type: RegionPart
+				name: virtuality-beam
+				blending: additive
+				xScl: 0
+				yScl: 128
+				y: 512
+				color: FFA53FBF
+				moves: [{
+					gx: 5
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 0.8125001
+						}]
+					}
+				}{
+					gx: -5
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}{
+							op: curve
+							interp: pow2In
+						}]
+					}
+				}]
+				outline: false
+				layer: 113
+			}{
+				type: RegionPart
+				name: virtuality-beam
+				blending: additive
+				xScl: 0
+				yScl: 128
+				y: 512
+				color: FFA53FBF
+				moves: [{
+					gx: 2
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 0.8125001
+						}]
+					}
+				}{
+					gx: -2
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}{
+							op: curve
+							interp: pow2In
+						}]
+					}
+				}]
+				outline: false
+				layer: 113
+			}
+	// THE LASER
+			{
+				type: RegionPart
+				name: virtuality-firelaser
+				blending: additive
+				outline: false
+				color: FFA53F
+				layer: 114
+				xScl: 0
+				yScl: 0.5
+				y: 0
+				moves: [{
+					gy: 1
+					y: 128
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}]
+					}
+				}{
+					gx: 0.5
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 0.8125001
+						}]
+					}
+				}{
+					gx: -0.5
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}{
+							op: curve
+							interp: pow2In
+						}]
+					}
+				}]
+			}{
+				type: RegionPart
+				name: virtuality-firelaser
+				blending: additive
+				outline: false
+				color: FFA53F
+				layer: 114
+				xScl: 0
+				yScl: 0.5
+				y: 64
+				moves: [{
+					gy: 1
+					y: 256
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}]
+					}
+				}{
+					gx: 0.5
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 0.8125001
+						}]
+					}
+				}{
+					gx: -0.5
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}{
+							op: curve
+							interp: pow2In
+						}]
+					}
+				}]
+			}{
+				type: RegionPart
+				name: virtuality-firelaser
+				blending: additive
+				outline: false
+				color: FFA53F
+				layer: 114
+				xScl: 0
+				yScl: 0.5
+				y: 128
+				moves: [{
+					gy: 1
+					y: 384
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}]
+					}
+				}{
+					gx: 0.5
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 0.8125001
+						}]
+					}
+				}{
+					gx: -0.5
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}{
+							op: curve
+							interp: pow2In
+						}]
+					}
+				}]
+			}{
+				type: RegionPart
+				name: virtuality-firelaser
+				blending: additive
+				outline: false
+				color: FFA53F
+				layer: 114
+				xScl: 0
+				yScl: 0.5
+				y: 192
+				moves: [{
+					gy: 1
+					y: 512
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}]
+					}
+				}{
+					gx: 0.5
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 0.8125001
+						}]
+					}
+				}{
+					gx: -0.5
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}{
+							op: curve
+							interp: pow2In
+						}]
+					}
+				}]
+			}{
+				type: RegionPart
+				name: virtuality-firelaser
+				blending: additive
+				outline: false
+				color: FFA53F
+				layer: 114
+				xScl: 0
+				yScl: 0.5
+				y: 256
+				moves: [{
+					gy: 1
+					y: 640
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}]
+					}
+				}{
+					gx: 0.5
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 0.8125001
+						}]
+					}
+				}{
+					gx: -0.5
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}{
+							op: curve
+							interp: pow2In
+						}]
+					}
+				}]
+			}{
+				type: RegionPart
+				name: virtuality-firelaser
+				blending: additive
+				outline: false
+				color: FFA53F
+				layer: 114
+				xScl: 0
+				yScl: 0.5
+				y: 320
+				moves: [{
+					gy: 1
+					y: 768
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}]
+					}
+				}{
+					gx: 0.5
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 0.8125001
+						}]
+					}
+				}{
+					gx: -0.5
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}{
+							op: curve
+							interp: pow2In
+						}]
+					}
+				}]
+			}{
+				type: RegionPart
+				name: virtuality-firelaser
+				blending: additive
+				outline: false
+				color: FFA53F
+				layer: 114
+				xScl: 0
+				yScl: 0.5
+				y: 384
+				moves: [{
+					gy: 1
+					y: 896
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}]
+					}
+				}{
+					gx: 0.5
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 0.8125001
+						}]
+					}
+				}{
+					gx: -0.5
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}{
+							op: curve
+							interp: pow2In
+						}]
+					}
+				}]
+			}{
+				type: RegionPart
+				name: virtuality-firelaser
+				blending: additive
+				outline: false
+				color: FFA53F
+				layer: 114
+				xScl: 0
+				yScl: 0.5
+				y: 448
+				moves: [{
+					gy: 1
+					y: 1024
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}]
+					}
+				}{
+					gx: 0.5
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 0.8125001
+						}]
+					}
+				}{
+					gx: -0.5
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}{
+							op: curve
+							interp: pow2In
+						}]
+					}
+				}]
+			}
+	// THE LASER 2
+			{
+				type: RegionPart
+				name: virtuality-firelaser
+				blending: additive
+				outline: false
+				color: FFFF96
+				layer: 114
+				xScl: 0
+				yScl: 1
+				y: 32
+				moves: [{
+					gy: 2.5
+					y: 224
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}]
+					}
+				}{
+					gx: 0.25
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 0.8125001
+						}]
+					}
+				}{
+					gx: -0.25
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}{
+							op: curve
+							interp: pow2In
+						}]
+					}
+				}]
+			}{
+				type: RegionPart
+				name: virtuality-firelaser
+				blending: additive
+				outline: false
+				color: FFFF96
+				layer: 114
+				xScl: 0
+				yScl: 1
+				y: 160
+				moves: [{
+					gy: 2
+					y: 512
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}]
+					}
+				}{
+					gx: 0.25
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 0.8125001
+						}]
+					}
+				}{
+					gx: -0.25
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}{
+							op: curve
+							interp: pow2In
+						}]
+					}
+				}]
+			}{
+				type: RegionPart
+				name: virtuality-firelaser
+				blending: additive
+				outline: false
+				color: FFFF96
+				layer: 114
+				xScl: 0
+				yScl: 1
+				y: 288
+				moves: [{
+					gy: 2
+					y: 768
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}]
+					}
+				}{
+					gx: 0.25
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 0.8125001
+						}]
+					}
+				}{
+					gx: -0.25
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}{
+							op: curve
+							interp: pow2In
+						}]
+					}
+				}]
+			}{
+				type: RegionPart
+				name: virtuality-firelaser
+				blending: additive
+				outline: false
+				color: FFFF96
+				layer: 114
+				xScl: 0
+				yScl: 1
+				y: 416
+				moves: [{
+					gy: 2
+					y: 1024
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}]
+					}
+				}{
+					gx: 0.25
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 0.8125001
+						}]
+					}
+				}{
+					gx: -0.25
+					progress: {
+						type: life
+						ops: [{
+							op: compress
+							start: 0.8125
+							end: 1
+						}{
+							op: curve
+							interp: pow2In
+						}]
+					}
+				}]
+			}]
+		}]
+	}
+}]

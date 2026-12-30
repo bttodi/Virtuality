@@ -1,0 +1,249 @@
+deathShake: 0
+hideDatabase: true
+type: missile
+lifetime: 90
+health: 750
+speed: 0
+rotateSpeed: 0
+physics: false
+bounded: false
+faceTarget: false
+targetable: false
+hittable: false
+drawCell: false
+groundLayer: -1
+createScorch: false
+deathSound: none
+deathExplosionEffect: none
+clipSize: 1024
+weapons: [{
+	type: Weapon
+	x: 0
+	mirror: false
+	y: -135
+	shootY: 0
+	shootCone: 360
+	alwaysShooting: true
+	shootSound: none
+	reload: 9999
+	xRand: 240
+	shoot: {
+		shots: 60
+		shotDelay: 2
+		firstShotDelay: 30
+	}
+	bullet: {
+		type: BulletType
+		ignoreSpawnAngle: true
+		speed: 0
+		lifetime: 0
+		collides: false
+		shootEffect: none
+		smokeEffect: none
+		despawnEffect: none
+		hitEffect: none
+		spawnBullets: [{
+			type: BulletType
+			velocityScaleRandMin: 0.5
+			angleOffset: 90
+			randomAngleOffset: 45
+			lifetime: 120
+			speed: 2
+			drag: 0.01
+			collidesTiles: false
+			shootEffect: none
+			smokeEffect: none
+			despawnEffect: none
+			hitEffect: none
+			weaveScale: 30
+			weaveMag: 2
+			bulletInterval: 3
+			intervalBullets: 1
+			intervalBullet: {
+				type: BulletType
+				collides: false
+				despawnEffect: none
+				hitEffect: none
+				speed: 0
+				lifetime: 0
+				ignoreSpawnAngle: true
+				spawnBullets: [{
+					type: BulletType
+					createChance: 0.1
+					randomAngleOffset: 180
+					collides: false
+					despawnEffect: none
+					hitEffect: none
+					speed: 2
+					drag: 0.05
+					lifetime: 60
+					weaveScale: 30
+					weaveMag: 3
+					parts: [{
+						type: RegionPart
+						outline: false
+						name: circle
+						xScl: 0.025
+						yScl: 0.025
+						color: F59453
+						colorTo: F5945300
+						blending: additive
+						layer: 115
+						rotation: 90
+						progress: {
+							type: life
+							op: compress
+							start: 0.5
+							end: 1
+						}
+					}]
+				}]
+				fragBullets: 1
+				fragOffsetMin: 0
+				fragOffsetMax: 4
+				fragBullet: {
+					type: BulletType
+					collides: false
+					despawnEffect: none
+					hitEffect: none
+					speed: 0
+					lifetime: 45
+					ignoreSpawnAngle: true
+					parts: [{
+						type: RegionPart
+						outline: false
+						name: virtuality-square
+						xScl: 0.5
+						yScl: 4
+						color: F594537F
+						colorTo: F5945300
+						blending: additive
+						layer: 115
+						rotation: 90
+						progress: {
+							type: life
+							op: compress
+							start: 0.5
+							end: 1
+						}
+					}]
+				}
+			}
+		}]
+	}
+}{
+	type: Weapon
+	x: 0
+	mirror: false
+	y: 135
+	shootY: 0
+	shootCone: 360
+	alwaysShooting: true
+	shootSound: none
+	reload: 9999
+	xRand: 240
+	shoot: {
+		shots: 60
+		shotDelay: 2
+		firstShotDelay: 30
+	}
+	bullet: {
+		type: BulletType
+		ignoreSpawnAngle: true
+		speed: 0
+		lifetime: 0
+		collides: false
+		shootEffect: none
+		smokeEffect: none
+		despawnEffect: none
+		hitEffect: none
+		spawnBullets: [{
+			type: BulletType
+			velocityScaleRandMin: 0.5
+			angleOffset: 270
+			randomAngleOffset: 45
+			lifetime: 120
+			speed: 2
+			drag: 0.01
+			collidesTiles: false
+			shootEffect: none
+			smokeEffect: none
+			despawnEffect: none
+			hitEffect: none
+			weaveScale: 30
+			weaveMag: 2
+			bulletInterval: 3
+			intervalBullets: 1
+			intervalBullet: {
+				type: BulletType
+				collides: false
+				despawnEffect: none
+				hitEffect: none
+				speed: 0
+				lifetime: 0
+				ignoreSpawnAngle: true
+				spawnBullets: [{
+					type: BulletType
+					createChance: 0.1
+					randomAngleOffset: 180
+					collides: false
+					despawnEffect: none
+					hitEffect: none
+					speed: 2
+					drag: 0.05
+					lifetime: 60
+					weaveScale: 30
+					weaveMag: 3
+					parts: [{
+						type: RegionPart
+						outline: false
+						name: circle
+						xScl: 0.025
+						yScl: 0.025
+						color: F59453
+						colorTo: F5945300
+						blending: additive
+						layer: 115
+						rotation: 90
+						progress: {
+							type: life
+							op: compress
+							start: 0.5
+							end: 1
+						}
+					}]
+				}]
+				fragBullets: 1
+				fragOffsetMin: 0
+				fragOffsetMax: 4
+				fragBullet: {
+					type: BulletType
+					collides: false
+					despawnEffect: none
+					hitEffect: none
+					speed: 0
+					lifetime: 45
+					ignoreSpawnAngle: true
+					parts: [{
+						type: RegionPart
+						outline: false
+						name: virtuality-square
+						xScl: 0.5
+						yScl: 4
+						color: F594537F
+						colorTo: F5945300
+						blending: additive
+						layer: 115
+						rotation: 90
+						progress: {
+							type: life
+							op: compress
+							start: 0.5
+							end: 1
+						}
+					}]
+				}
+			}
+		}]
+	}
+}]

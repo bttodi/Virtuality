@@ -1,0 +1,550 @@
+type: missile
+lifetime: 540
+hideDatabase: true
+health: 1500
+speed: 0
+rotateSpeed: 0
+physics: false
+bounded: false
+faceTarget: false
+rotateSpeed: 0
+groundLayer: -1
+clipSize: 1024
+targetable: false
+hittable: false
+drawMinimap: false
+hoverable: false
+deathSound: none
+deathExplosionEffect: none
+weapons: [{
+	type: Weapon
+	mirror: false
+	reload: 9999
+	x: 0
+	shootY: 0
+	shootCone: 180
+	shootSound: none
+	alwaysShooting: true
+	predictTarget: false
+	shoot: {
+		firstShotDelay: 108
+	}
+	bullet: {
+		type: BulletType
+		ignoreSpawnAngle: true
+		speed: 0
+		lifetime: 0
+		collides: false
+		shootEffect: {
+			type: SoundEffect
+			effect: none
+			sound: coreLaunch
+			minPitch: 1.6
+			maxPitch: 1.6
+			minVolume: 2
+			maxVolume: 2
+		}
+		smokeEffect: none
+		hitEffect: none
+		despawnEffect: none
+	}
+}{
+	type: Weapon
+	mirror: false
+	reload: 9999
+	x: 0
+	shootY: 0
+	shootCone: 180
+	shootSound: none
+	alwaysShooting: true
+	predictTarget: false
+	shoot: {
+		type: ShootMulti
+		source: {
+			type: ShootSpread
+			spread: -1.66666666666666666666
+			firstShotDelay: 108
+			shotDelay: 2
+			shots: 216
+		}
+		dest: [{
+			type: ShootMulti
+			source: {
+				type: ShootSpread
+				shots: 3
+				spread: 120
+			}
+			dest: [{
+				type: ShootSpread
+				shots: 3
+				spread: 2
+			}]
+		}]
+	}
+	bullet: {
+		type: RailBulletType
+		angleOffset: 60
+		collidesTiles: false
+		length: 256
+		shootEffect: none
+		smokeEffect: none
+		pierceEffect: none
+	}
+}{
+	type: Weapon
+	mirror: false
+	reload: 9999
+	x: 0
+	shootY: 0
+	shootCone: 180
+	shootSound: shootFlamePlasma
+	alwaysShooting: true
+	predictTarget: false
+	shoot: {
+		type: ShootSpread
+		spread: 120
+		firstShotDelay: 90
+		shotDelay: 20
+		shots: 18
+	}
+	bullet: {
+		type: BulletType
+		angleOffset: 60
+		collidesTiles: false
+		lifetime: 90
+		speed: 2
+		shootEffect: none
+		smokeEffect: none
+		hitEffect: none
+		despawnEffect: none
+		bulletInterval: 3
+		intervalBullets: 1
+		intervalRandomSpread: 15
+		intervalBullet: {
+			type: BulletType
+			hitSize: 4
+			speed: 0.5
+			lifetime: 30
+			collidesTiles: false
+			hitEffect: none
+			despawnEffect: none
+			parts: [{
+				type: RegionPart
+				name: virtuality-glow
+				outline: false
+				layer: 155
+				color: FFD37F00
+				colorTo: FFD37F7F
+				blending: additive
+				xScl: 0.25
+				yScl: 0.5
+				progress: {
+					type: life
+					ops: [{
+						op: curve
+						interp: slope
+					}{
+						op: mul
+						amount: 4
+					}{
+						op: clamp
+					}]
+				}
+			}]
+		}
+	}
+}]
+parts: [{
+	type: RegionPart
+	layer: -1
+	xScl: 0
+	yScl: 96
+	moves: [{
+		rot: -120
+		gx: 4
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0
+				end: 0.2
+			}{
+				op: curve
+				interp: pow2Out
+			}]
+		}
+	}{
+		gx: -4
+		progress: {
+			type: life
+			op: compress
+			start: 0.2
+			end: 0.20000001
+		}
+	}]
+	children: [{
+		type: RegionPart
+		name: virtuality-square
+		layer: 122
+		outline: false
+		color: FFD37FBF
+		colorTo: F59453
+		y: 192
+	}{
+		type: RegionPart
+		rotation: 120
+		children: [{
+			type: RegionPart
+			name: virtuality-square
+			layer: 122
+			outline: false
+			color: FFD37FBF
+			colorTo: F59453
+			y: 192
+		}]
+	}{
+		type: RegionPart
+		rotation: 240
+		children: [{
+			type: RegionPart
+			name: virtuality-square
+			layer: 122
+			outline: false
+			color: FFD37FBF
+			colorTo: F59453
+			y: 192
+		}]
+	}]
+}{
+	type: RegionPart
+	xScl: 0
+	moves: [{
+		rot: -360
+		progress: {
+			type: life
+			op: compress
+			start: 0.2
+			end: 1
+		}
+	}{
+		gx: 0.75
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0.2
+				end: 1
+			}{
+				op: curve
+				interp: slope
+			}{
+				op: mul
+				amount: 4
+			}{
+				op: clamp
+			}]
+		}
+	}]
+	children: [{
+		type: RegionPart
+		outline: false
+		name: virtuality-glowbeam1
+		layer: 155
+		color: FFD37F00
+		colorTo: FFD37F
+		blending: additive
+		y: 96
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 12
+			}{
+				op: curve
+				interp: slope
+			}]
+		}
+		moves: [{
+			y: 32
+			progress: {
+				type: time
+				op: loop
+				time: 12
+			}
+		}]
+	}{
+		type: RegionPart
+		outline: false
+		name: virtuality-glowbeam2
+		layer: 155
+		color: FFD37F00
+		colorTo: FFD37F
+		blending: additive
+		y: 96
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 4
+			}{
+				op: loop
+				time: 12
+			}{
+				op: curve
+				interp: slope
+			}]
+		}
+		moves: [{
+			y: 32
+			progress: {
+				type: time
+				ops: [{
+					op: add
+					amount: 4
+				}{
+					op: loop
+					time: 12
+				}]
+			}
+		}]
+	}{
+		type: RegionPart
+		outline: false
+		name: virtuality-glowbeam3
+		layer: 155
+		color: FFD37F00
+		colorTo: FFD37F
+		blending: additive
+		y: 96
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 8
+			}{
+				op: loop
+				time: 12
+			}{
+				op: curve
+				interp: slope
+			}]
+		}
+		moves: [{
+			y: 32
+			progress: {
+				type: time
+				ops: [{
+					op: add
+					amount: 8
+				}{
+					op: loop
+					time: 12
+				}]
+			}
+		}]
+	}{
+		type: RegionPart
+		rotation: 120
+		mirror: true
+		children: [{
+			type: RegionPart
+			outline: false
+			name: virtuality-glowbeam1
+			layer: 155
+			color: FFD37F00
+			colorTo: FFD37F
+			blending: additive
+			y: 96
+			progress: {
+				type: time
+				ops: [{
+					op: loop
+					time: 12
+				}{
+					op: curve
+					interp: slope
+				}]
+			}
+			moves: [{
+				y: 32
+				progress: {
+					type: time
+					op: loop
+					time: 12
+				}
+			}]
+		}{
+			type: RegionPart
+			outline: false
+			name: virtuality-glowbeam2
+			layer: 155
+			color: FFD37F00
+			colorTo: FFD37F
+			blending: additive
+			y: 96
+			progress: {
+				type: time
+				ops: [{
+					op: add
+					amount: 4
+				}{
+					op: loop
+					time: 12
+				}{
+					op: curve
+					interp: slope
+				}]
+			}
+			moves: [{
+				y: 32
+				progress: {
+					type: time
+					ops: [{
+						op: add
+						amount: 4
+					}{
+						op: loop
+						time: 12
+					}]
+				}
+			}]
+		}{
+			type: RegionPart
+			outline: false
+			name: virtuality-glowbeam3
+			layer: 155
+			color: FFD37F00
+			colorTo: FFD37F
+			blending: additive
+			y: 96
+			progress: {
+				type: time
+				ops: [{
+					op: add
+					amount: 8
+				}{
+					op: loop
+					time: 12
+				}{
+					op: curve
+					interp: slope
+				}]
+			}
+			moves: [{
+				y: 32
+				progress: {
+					type: time
+					ops: [{
+						op: add
+						amount: 8
+					}{
+						op: loop
+						time: 12
+					}]
+				}
+			}]
+		}]
+	}{
+		type: RegionPart
+		rotation: 240
+		mirror: true
+		children: [{
+			type: RegionPart
+			outline: false
+			name: virtuality-glowbeam1
+			layer: 155
+			color: FFD37F00
+			colorTo: FFD37F
+			blending: additive
+			y: 96
+			progress: {
+				type: time
+				ops: [{
+					op: loop
+					time: 12
+				}{
+					op: curve
+					interp: slope
+				}]
+			}
+			moves: [{
+				y: 32
+				progress: {
+					type: time
+					op: loop
+					time: 12
+				}
+			}]
+		}{
+			type: RegionPart
+			outline: false
+			name: virtuality-glowbeam2
+			layer: 155
+			color: FFD37F00
+			colorTo: FFD37F
+			blending: additive
+			y: 96
+			progress: {
+				type: time
+				ops: [{
+					op: add
+					amount: 4
+				}{
+					op: loop
+					time: 12
+				}{
+					op: curve
+					interp: slope
+				}]
+			}
+			moves: [{
+				y: 32
+				progress: {
+					type: time
+					ops: [{
+						op: add
+						amount: 4
+					}{
+						op: loop
+						time: 12
+					}]
+				}
+			}]
+		}{
+			type: RegionPart
+			outline: false
+			name: virtuality-glowbeam3
+			layer: 155
+			color: FFD37F00
+			colorTo: FFD37F
+			blending: additive
+			y: 96
+			progress: {
+				type: time
+				ops: [{
+					op: add
+					amount: 8
+				}{
+					op: loop
+					time: 12
+				}{
+					op: curve
+					interp: slope
+				}]
+			}
+			moves: [{
+				y: 32
+				progress: {
+					type: time
+					ops: [{
+						op: add
+						amount: 8
+					}{
+						op: loop
+						time: 12
+					}]
+				}
+			}]
+		}]
+	}]
+}]

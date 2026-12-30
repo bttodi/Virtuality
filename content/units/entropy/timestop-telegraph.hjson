@@ -1,0 +1,151 @@
+hideDatabase: true
+type: missile
+lifetime: 120
+health: 750
+speed: 0
+rotateSpeed: 0
+physics: false
+bounded: false
+faceTarget: false
+targetable: false
+hittable: false
+drawCell: false
+groundLayer: -1
+createScorch: false
+deathSound: none
+deathExplosionEffect: {
+	type: SoundEffect
+	effect: none
+	sound: explosionAfflict
+	minPitch: 0.7
+	maxPitch: 0.7
+	minVolume: 2
+	maxVolume: 2
+}
+clipSize: 1024
+weapons: [{
+	type: Weapon
+	reload: 9999
+	mirror: false
+	x: 0
+	shootY: 0
+	shootCone: 180
+	shootSound: none
+	alwaysShooting: true
+	predictTarget: false
+	aiControllable: false
+	shoot: {
+		firstShotDelay: 45
+	}
+	bullet: {
+		type: BulletType
+		lifetime: 0
+		collides: false
+		shootEffect: {
+			type: SoundEffect
+			effect: none
+			sound: chargeVela
+			minPitch: 0.7
+			maxPitch: 0.7
+		}
+		smokeEffect: none
+		despawnEffect: none
+	}
+}]
+parts: [{
+	type: RegionPart
+	outline: false
+	name: virtuality-glow
+	color: 7FBFFF00
+	colorTo: 7FBFFF7F
+	layer: 115.1
+	blending: additive
+	y: 4
+	xScl: 0.35
+	yScl: 0.35
+	progress: life
+	moves: [{
+		gx: 0.35
+		gy: 0.35
+		progress: life
+	}]
+}{
+	type: RegionPart
+	outline: false
+	name: virtuality-flare2
+	color: 7FBFFF00
+	colorTo: 7FBFFF
+	layer: 115.1
+	blending: additive
+	y: 4
+	xScl: 0.35
+	yScl: 0.35
+	progress: life
+	moves: [{
+		gx: 0.65
+		gy: 0.65
+		progress: life
+	}]
+}{
+	type: RegionPart
+	outline: false
+	name: virtuality-flare3
+	color: 7FBFFF00
+	colorTo: 7FBFFF7F
+	layer: 115.1
+	blending: additive
+	y: 4
+	xScl: 0.35
+	yScl: 0.35
+	progress: life
+	moves: [{
+		gx: 0.35
+		gy: 0.35
+		progress: life
+	}{
+		rot: 360
+		progress: {
+			type: time
+			op: loop
+			time: 3600
+		}
+	}{
+		rot: 360
+		progress: {
+			type: life
+			op: curve
+			interp: circleOut
+		}
+	}]
+}{
+	type: RegionPart
+	outline: false
+	name: virtuality-flare3
+	color: 7FBFFF00
+	colorTo: 7FBFFF7F
+	layer: 115.1
+	blending: additive
+	y: 4
+	xScl: 0.35
+	yScl: 0.35
+	progress: life
+	moves: [{
+		gx: 0.35
+		gy: 0.35
+		progress: life
+	}{
+		rot: -360
+		progress: {
+			type: time
+			op: loop
+			time: 1718
+		}
+	}{
+		rot: -360
+		progress: {
+			type: life
+			op: curve
+			interp: circleOut
+		}
+	}]
+}]

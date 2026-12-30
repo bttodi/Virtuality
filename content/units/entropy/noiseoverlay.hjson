@@ -1,0 +1,651 @@
+deathShake: 0
+type: flying
+hideDatabase: true
+health: 750
+speed: 0
+rotateSpeed: 0
+physics: false
+bounded: false
+faceTarget: false
+targetable: false
+hittable: false
+drawCell: false
+groundLayer: -1
+createScorch: false
+deathSound: none
+deathExplosionEffect: none
+clipSize: 1024
+parts: [{
+	type: ShapePart
+	layer: 31
+	circle: true
+	radius: 480
+	color: 000000
+}{
+// CLOUDS
+	type: RegionPart
+	moves: [{
+		x: -640
+		progress: {
+			type: time
+			op: loop
+			time: 240
+		}
+	}]
+	children: [{
+		type: RegionPart
+		color: FFD37F00
+		colorTo: FFD37F7F
+		blending: additive
+		name: virtuality-clouds
+		outline: false
+		layer: 105
+		xScl: 5
+		yScl: 3
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 1200
+			}{
+				op: compress
+				start: 0
+				end: 0.25
+			}{
+				op: curve
+				interp: slope
+			}]
+		}
+	}{
+		type: RegionPart
+		color: FFD37F00
+		colorTo: FFD37F7F
+		blending: additive
+		name: virtuality-clouds
+		outline: false
+		layer: 105
+		x: 640
+		xScl: 5
+		yScl: 3
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 1200
+			}{
+				op: compress
+				start: 0
+				end: 0.25
+			}{
+				op: curve
+				interp: slope
+			}]
+		}
+	}]
+}{
+	type: RegionPart
+	moves: [{
+		x: -640
+		progress: {
+			type: time
+			op: loop
+			time: 388
+		}
+	}]
+	children: [{
+		type: RegionPart
+		color: FFD37F00
+		colorTo: FFD37F7F
+		blending: additive
+		name: virtuality-clouds
+		outline: false
+		layer: 105
+		xScl: 5
+		yScl: 3
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 1200
+			}{
+				op: compress
+				start: 0
+				end: 0.25
+			}{
+				op: curve
+				interp: slope
+			}]
+		}
+	}{
+		type: RegionPart
+		color: FFD37F00
+		colorTo: FFD37F7F
+		blending: additive
+		name: virtuality-clouds
+		outline: false
+		layer: 105
+		x: 640
+		xScl: 5
+		yScl: 3
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 1200
+			}{
+				op: compress
+				start: 0
+				end: 0.25
+			}{
+				op: curve
+				interp: slope
+			}]
+		}
+	}]
+}
+// VORONOI
+{
+	type: RegionPart
+	moves: [{
+		x: -640
+		progress: {
+			type: time
+			op: loop
+			time: 480
+		}
+	}]
+	children: [{
+		type: RegionPart
+		color: FFD37F00
+		colorTo: FFD37F
+		blending: additive
+		name: virtuality-voronoi
+		outline: false
+		layer: 105
+		xScl: 5
+		yScl: 3
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 240
+			}{
+				op: loop
+				time: 1200
+			}{
+				op: compress
+				start: 0
+				end: 0.25
+			}{
+				op: curve
+				interp: slope
+			}]
+		}
+	}{
+		type: RegionPart
+		color: FFD37F00
+		colorTo: FFD37F
+		blending: additive
+		name: virtuality-voronoi
+		outline: false
+		layer: 105
+		x: 640
+		xScl: 5
+		yScl: 3
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 240
+			}{
+				op: loop
+				time: 1200
+			}{
+				op: compress
+				start: 0
+				end: 0.25
+			}{
+				op: curve
+				interp: slope
+			}]
+		}
+	}]
+}{
+	type: RegionPart
+	moves: [{
+		x: 640
+		progress: {
+			type: time
+			op: loop
+			time: 480
+		}
+	}]
+	children: [{
+		type: RegionPart
+		color: FFD37F00
+		colorTo: FFD37F
+		blending: additive
+		name: virtuality-voronoi
+		outline: false
+		layer: 105
+		xScl: -5
+		yScl: -3
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 240
+			}{
+				op: loop
+				time: 1200
+			}{
+				op: compress
+				start: 0
+				end: 0.25
+			}{
+				op: curve
+				interp: slope
+			}]
+		}
+	}{
+		type: RegionPart
+		color: FFD37F00
+		colorTo: FFD37F
+		blending: additive
+		name: virtuality-voronoi
+		outline: false
+		layer: 105
+		x: -640
+		xScl: -5
+		yScl: -3
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 240
+			}{
+				op: loop
+				time: 1200
+			}{
+				op: compress
+				start: 0
+				end: 0.25
+			}{
+				op: curve
+				interp: slope
+			}]
+		}
+	}]
+}
+// FLUID
+{
+	type: RegionPart
+	moves: [{
+		x: 640
+		progress: {
+			type: time
+			op: loop
+			time: 388
+		}
+	}]
+	children: [{
+		type: RegionPart
+		color: FFD37F00
+		colorTo: FFD37F
+		blending: additive
+		name: virtuality-fluid
+		outline: false
+		layer: 105
+		xScl: 5
+		yScl: 3
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 480
+			}{
+				op: loop
+				time: 1200
+			}{
+				op: compress
+				start: 0
+				end: 0.25
+			}{
+				op: curve
+				interp: slope
+			}]
+		}
+	}{
+		type: RegionPart
+		color: FFD37F00
+		colorTo: FFD37F
+		blending: additive
+		name: virtuality-fluid
+		outline: false
+		layer: 105
+		x: -640
+		xScl: 5
+		yScl: 3
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 480
+			}{
+				op: loop
+				time: 1200
+			}{
+				op: compress
+				start: 0
+				end: 0.25
+			}{
+				op: curve
+				interp: slope
+			}]
+		}
+	}]
+}{
+	type: RegionPart
+	moves: [{
+		x: 640
+		progress: {
+			type: time
+			op: loop
+			time: 480
+		}
+	}]
+	children: [{
+		type: RegionPart
+		color: FFD37F00
+		colorTo: FFD37F
+		blending: additive
+		name: virtuality-fluid
+		outline: false
+		layer: 105
+		xScl: -5
+		yScl: -3
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 480
+			}{
+				op: loop
+				time: 1200
+			}{
+				op: compress
+				start: 0
+				end: 0.25
+			}{
+				op: curve
+				interp: slope
+			}]
+		}
+	}{
+		type: RegionPart
+		color: FFD37F00
+		colorTo: FFD37F
+		blending: additive
+		name: virtuality-fluid
+		outline: false
+		layer: 105
+		x: -640
+		xScl: -5
+		yScl: -3
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 480
+			}{
+				op: loop
+				time: 1200
+			}{
+				op: compress
+				start: 0
+				end: 0.25
+			}{
+				op: curve
+				interp: slope
+			}]
+		}
+	}]
+}
+// FBM
+{
+	type: RegionPart
+	moves: [{
+		y: -384
+		progress: {
+			type: time
+			op: loop
+			time: 388
+		}
+	}]
+	children: [{
+		type: RegionPart
+		color: FFD37F00
+		colorTo: FFD37F
+		blending: additive
+		name: virtuality-lightning
+		outline: false
+		layer: 105
+		xScl: 2.5
+		yScl: 1.5
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 720
+			}{
+				op: loop
+				time: 1200
+			}{
+				op: compress
+				start: 0
+				end: 0.25
+			}{
+				op: curve
+				interp: slope
+			}]
+		}
+	}{
+		type: RegionPart
+		color: FFD37F00
+		colorTo: FFD37F
+		blending: additive
+		name: virtuality-lightning
+		outline: false
+		layer: 105
+		y: 384
+		xScl: 2.5
+		yScl: 1.5
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 720
+			}{
+				op: loop
+				time: 1200
+			}{
+				op: compress
+				start: 0
+				end: 0.25
+			}{
+				op: curve
+				interp: slope
+			}]
+		}
+	}]
+}{
+	type: RegionPart
+	moves: [{
+		y: 384
+		progress: {
+			type: time
+			op: loop
+			time: 480
+		}
+	}]
+	children: [{
+		type: RegionPart
+		color: FFD37F00
+		colorTo: FFD37F
+		blending: additive
+		name: virtuality-lightning
+		outline: false
+		layer: 105
+		xScl: -2.5
+		yScl: -1.5
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 720
+			}{
+				op: loop
+				time: 1200
+			}{
+				op: compress
+				start: 0
+				end: 0.25
+			}{
+				op: curve
+				interp: slope
+			}]
+		}
+	}{
+		type: RegionPart
+		color: FFD37F00
+		colorTo: FFD37F
+		blending: additive
+		name: virtuality-lightning
+		outline: false
+		layer: 105
+		y: -384
+		xScl: -2.5
+		yScl: -1.5
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 720
+			}{
+				op: loop
+				time: 1200
+			}{
+				op: compress
+				start: 0
+				end: 0.25
+			}{
+				op: curve
+				interp: slope
+			}]
+		}
+	}]
+}
+// TURBULENCE
+{
+	type: RegionPart
+	moves: [{
+		gx: 0.15
+		gy: 0.15
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 388
+			}{
+				op: curve
+				interp: slope
+			}{
+				op: curve
+				interp: sine
+			}]
+		}
+	}{
+		rot: 360
+		progress: {
+			type: time
+			op: loop
+			time: 1200
+		}
+	}]
+	color: FFD37F00
+	colorTo: FFD37F7F
+	blending: additive
+	name: virtuality-turbulence
+	outline: false
+	layer: 105
+	xScl: 6
+	yScl: 6
+	progress: {
+		type: time
+		ops: [{
+			op: add
+			amount: 960
+		}{
+			op: loop
+			time: 1200
+		}{
+			op: compress
+			start: 0
+			end: 0.25
+		}{
+			op: curve
+			interp: slope
+		}]
+	}
+}{
+	type: RegionPart
+	moves: [{
+		gx: 0.15
+		gy: 0.15
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 480
+			}{
+				op: curve
+				interp: slope
+			}{
+				op: curve
+				interp: sine
+			}]
+		}
+	}{
+		rot: -360
+		progress: {
+			type: time
+			op: loop
+			time: 1440
+		}
+	}]
+	color: FFD37F00
+	colorTo: FFD37F7F
+	blending: additive
+	name: virtuality-turbulence
+	outline: false
+	layer: 105
+	xScl: -6
+	yScl: 6
+	progress: {
+		type: time
+		ops: [{
+			op: add
+			amount: 960
+		}{
+			op: loop
+			time: 1200
+		}{
+			op: compress
+			start: 0
+			end: 0.25
+		}{
+			op: curve
+			interp: slope
+		}]
+	}
+}]

@@ -1,0 +1,162 @@
+hideDatabase: true
+type: missile
+lifetime: 420
+health: 750
+speed: 0
+rotateSpeed: 0
+physics: false
+bounded: false
+faceTarget: false
+targetable: false
+hittable: false
+drawCell: false
+groundLayer: -1
+createScorch: false
+deathSound: none
+deathExplosionEffect: none
+clipSize: 1024
+weapons: [{
+	type: Weapon
+	reload: 9999
+	mirror: false
+	x: 0
+	shootY: 0
+	shootCone: 180
+	shootSound: none
+	alwaysShooting: true
+	predictTarget: false
+	aiControllable: false
+	bullet: {
+		type: BulletType
+		lifetime: 0
+		collides: false
+		shootEffect: {
+			type: SoundEffect
+			effect: none
+			sound: door
+			minPitch: 0.5
+			maxPitch: 0.5
+		}
+		smokeEffect: none
+		despawnEffect: none
+	}
+}]
+parts: [{
+	type: RegionPart
+	outline: false
+	name: virtuality-tv
+	color: FFFFFF
+	colorTo: FFFFFF0F
+	layer: 118
+	progress: {
+		type: life
+		op: compress
+		start: 0
+		end: 0.025
+	}
+	moves: [{
+		gx: -2
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 4
+			}{
+				op: compress
+				start: 0
+				end: 0.0000000001
+			}]
+		}
+	}{
+		gx: 2
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 4
+			}{
+				op: compress
+				start: 0.5
+				end: 0.50000000001
+			}]
+		}
+	}{
+		gx: -1
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 7
+			}{
+				op: compress
+				start: 0
+				end: 0.0000000001
+			}]
+		}
+	}{
+		gx: 1
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 7
+			}{
+				op: compress
+				start: 0.5
+				end: 0.50000000001
+			}]
+		}
+	}{
+		gy: -2
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 3
+			}{
+				op: compress
+				start: 0
+				end: 0.0000000001
+			}]
+		}
+	}{
+		gy: 2
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 3
+			}{
+				op: compress
+				start: 0.5
+				end: 0.50000000001
+			}]
+		}
+	}{
+		gy: -2
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 11
+			}{
+				op: compress
+				start: 0
+				end: 0.0000000001
+			}]
+		}
+	}{
+		gy: 2
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 11
+			}{
+				op: compress
+				start: 0.5
+				end: 0.50000000001
+			}]
+		}
+	}]
+}]

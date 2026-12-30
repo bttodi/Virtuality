@@ -1,0 +1,234 @@
+hideDatabase: true
+type: missile
+lifetime: 420
+health: 750
+speed: 0
+rotateSpeed: 0
+physics: false
+bounded: false
+faceTarget: false
+targetable: false
+hittable: false
+drawCell: false
+groundLayer: -1
+createScorch: false
+deathSound: none
+deathExplosionEffect: none
+clipSize: 1024
+weapons: [{
+	type: Weapon
+	mirror: false
+	reload: 75
+	x: 0
+	shootY: 0
+	shootCone: 180
+	shootSound: none
+	alwaysShooting: true
+	predictTarget: false
+	shoot: {
+		firstShotDelay: 30
+	}
+	bullet: {
+		type: BulletType
+		randomAngleOffset: 180
+		lifetime: 0
+		collides: false
+		shootEffect: none
+		smokeEffect: none
+		hitEffect: none
+		despawnEffect: none
+		fragBullets: 20
+		fragRandomSpread: 0
+		fragSpread: 18
+		fragOffsetMin: 0
+		fragOffsetMax: 0
+		fragVelocityMin: 0.9
+		fragLifeMin: 0.9
+		fragBullet: {
+			type: BulletType
+			collidesTiles: false
+			fragOnHit: false
+			speed: 4
+			lifetime: 60
+			drag: 0.1
+			hitEffect: none
+			despawnEffect: {
+				type: SoundEffect
+				sound: shootCyclone
+				effect: none
+				minPitch: 2
+				maxPitch: 2.2
+			}
+			fragBullets: 1
+			fragRandomSpread: 0
+			fragVelocityMin: 1
+			fragOffsetMin: 0
+			fragOffsetMax: 0
+			fragBullet: {
+				type: BulletType
+				speed: 16
+				collides: false
+				lifetime: 30
+				despawnEffect: none
+				hitEffect: none
+				drawSize: 1024
+				parts: [{
+					type: RegionPart
+					name: virtuality-smoketrail
+					outline: false
+					color: FFFFFF
+					colorTo: FFFFFF00
+					blending: additive
+					layer: 115
+					yScl: 0
+					moves: [{
+						gy: 4
+						gx: -1
+						y: 20
+						progress: {
+							type: life
+							op: compress
+							start: 0
+							end: 0.5
+						}
+					}]
+				}{
+					type: RegionPart
+					name: virtuality-smoketrail-hazy
+					outline: false
+					color: BFFFFF3F
+					colorTo: BFFFFF00
+					blending: additive
+					layer: 115
+					yScl: 0
+					moves: [{
+						gy: 4
+						gx: -1
+						y: 20
+						progress: life
+					}]
+				}]
+				bulletInterval: 2
+				intervalBullet: {
+					type: BulletType
+					collides: false
+					despawnEffect: none
+					hitEffect: none
+					speed: 0.5
+					drag: 0.05
+					lifetime: 60
+					weaveScale: 30
+					weaveMag: 3
+					parts: [{
+						type: RegionPart
+						outline: false
+						name: circle
+						xScl: 0.025
+						yScl: 0.025
+						color: 7FFFFF
+						colorTo: 7FFFFF00
+						blending: additive
+						layer: 115
+						rotation: 90
+						progress: {
+							type: life
+							op: compress
+							start: 0.5
+							end: 1
+						}
+					}]
+				}
+				spawnBullets: [{
+					type: RailBulletType
+					collidesTiles: false
+					length: 1024
+					shootEffect: none
+					smokeEffect: none
+					pierceEffect: none
+				}{
+					type: BulletType
+					lifetime: 15
+					collides: false
+					ignoreSpawnAngle: true
+					hitEffect: none
+					despawnEffect: none
+					speed: 0
+					parts: [{
+						type: RegionPart
+						outline: false
+						layer: 115
+						name: virtuality-flare2
+						xScl: 0.75
+						yScl: 0.75
+						blending: additive
+						color: BF0000
+						y: 0.5
+						moves: [{
+							gx: -0.75
+							gy: -0.75
+							y: -0.5
+							progress: life
+						}]
+					}{
+						type: RegionPart
+						outline: false
+						layer: 115
+						name: virtuality-flare2
+						xScl: 0.75
+						yScl: 0.75
+						blending: additive
+						color: 00FF00
+						moves: [{
+							gx: -0.75
+							gy: -0.75
+							progress: life
+						}]
+					}{
+						type: RegionPart
+						outline: false
+						layer: 115
+						name: virtuality-flare2
+						xScl: 0.75
+						yScl: 0.75
+						blending: additive
+						color: 0000FF
+						y: -0.5
+						moves: [{
+							gx: -0.75
+							gy: -0.75
+							y: 0.5
+							progress: life
+						}]
+					}]
+				}]
+			}
+			bulletInterval: 1
+			intervalBullet: {
+				type: BulletType
+				collides: false
+				speed: 0
+				lifetime: 15
+				hitEffect: none
+				despawnEffect: none
+				parts: [{
+					type: RegionPart
+					outline: false
+					name: virtuality-dustcloud
+					xScl: 0.05
+					yScl: 0.05
+					color: 7FFFFF3F
+					colorTo: 7FFFFF00
+					blending: additive
+					layer: 115
+					rotation: 90
+					progress: life
+					moves: [{
+						gx: 0.05
+						gy: 0.05
+						progress: life
+					}]
+				}]
+			}
+		}
+	}
+}]

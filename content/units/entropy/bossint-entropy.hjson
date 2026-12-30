@@ -1,0 +1,500 @@
+type: missile
+lifetime: 180
+hideDatabase: true
+health: 1000
+armor: 0
+hitSize: 32
+speed: 0
+rotateSpeed: 0
+drag: 0.1
+physics: false
+bounded: false
+groundLayer: -1
+flyingLayer: -1
+drawCell: false
+outlineColor: E7BE5A
+softShadowScl: 0
+deathSound: none
+deathExplosionEffect: none
+weapons: []
+parts: [{
+	type: RegionPart
+	name: virtuality-square
+	layer: 160
+	outline: false
+	color: F59453
+	colorTo: 363636BF
+	xScl: 150
+	yScl: 0
+	progress: {
+		type: life
+		ops: [{
+			op: compress
+			start: 0
+			end: 0.125
+		}{
+			op: curve
+			interp: pow2Out
+		}]
+	}
+	moves: [{
+		gy: 12
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0
+				end: 0.125
+			}{
+				op: curve
+				interp: pow2Out
+			}]
+		}
+	}{
+		gy: -12
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0.875
+				end: 1
+			}{
+				op: curve
+				interp: pow5Out
+			}]
+		}
+	}]
+}{
+	type: RegionPart
+	name: virtuality-square
+	layer: 160
+	outline: false
+	color: F59453
+	xScl: 150
+	yScl: 0.25
+	colorTo: FFD37F
+	progress: {
+		type: time
+		ops: [{
+			op: loop
+			time: 30
+		}{
+			op: curve
+			interp: slope
+		}{
+			op: mul
+			amount: 0.75
+		}]
+	}
+	moves: [{
+		y: 16
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0.05
+				end: 0.15
+			}{
+				op: curve
+				interp: pow2Out
+			}]
+		}
+	}{
+		y: -16
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0.85
+				end: 0.95
+			}{
+				op: curve
+				interp: pow5Out
+			}]
+		}
+	}]
+}{
+	type: RegionPart
+	name: virtuality-square
+	layer: 160
+	outline: false
+	color: F59453
+	xScl: 150
+	yScl: 0.25
+	colorTo: FFD37F
+	progress: {
+		type: time
+		ops: [{
+			op: add
+			amount: 12
+		}{
+			op: loop
+			time: 30
+		}{
+			op: curve
+			interp: slope
+		}{
+			op: mul
+			amount: 0.75
+		}]
+	}
+	moves: [{
+		y: 24
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0
+				end: 0.125
+			}{
+				op: curve
+				interp: pow2Out
+			}]
+		}
+	}{
+		y: -24
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0.875
+				end: 1
+			}{
+				op: curve
+				interp: pow5Out
+			}]
+		}
+	}]
+}{
+	type: RegionPart
+	name: virtuality-square
+	layer: 160
+	outline: false
+	color: F59453
+	xScl: 150
+	yScl: 0.25
+	colorTo: FFD37F
+	progress: {
+		type: time
+		ops: [{
+			op: loop
+			time: 30
+		}{
+			op: curve
+			interp: slope
+		}{
+			op: mul
+			amount: 0.75
+		}]
+	}
+	moves: [{
+		y: -16
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0.05
+				end: 0.15
+			}{
+				op: curve
+				interp: pow2Out
+			}]
+		}
+	}{
+		y: 16
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0.85
+				end: 0.95
+			}{
+				op: curve
+				interp: pow5Out
+			}]
+		}
+	}]
+}{
+	type: RegionPart
+	name: virtuality-square
+	layer: 160
+	outline: false
+	color: F59453
+	xScl: 150
+	yScl: 0.25
+	colorTo: FFD37F
+	progress: {
+		type: time
+		ops: [{
+			op: add
+			amount: 12
+		}{
+			op: loop
+			time: 30
+		}{
+			op: curve
+			interp: slope
+		}{
+			op: mul
+			amount: 0.75
+		}]
+	}
+	moves: [{
+		y: -24
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0
+				end: 0.125
+			}{
+				op: curve
+				interp: pow2Out
+			}]
+		}
+	}{
+		y: 24
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0.875
+				end: 1
+			}{
+				op: curve
+				interp: pow5Out
+			}]
+		}
+	}]
+}
+// TEXT
+{
+	type: RegionPart
+	name: virtuality-splash-entropy-italic
+	outline: false
+	layer: 161
+	color: F5945300
+	colorTo: F59453
+	xScl: 0.8
+	yScl: 0.8
+	progress: {
+		type: life
+		ops: [{
+			op: compress
+			start: 0.15
+			end: 0.75
+		}{
+			op: curve
+			interp: slope
+		}{
+			op: mul
+			amount: 6
+		}]
+	}
+}{
+	type: RegionPart
+	y: 20
+	moves: [{
+		x: 72
+		progress: life
+	}]
+	children: [{
+		type: RegionPart
+		name: virtuality-splash-entropy-subtitle
+		outline: false
+		layer: 161
+		color: F5945300
+		colorTo: F59453
+		xScl: 0.7
+		yScl: 0.7
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0.15
+				end: 0.75
+			}{
+				op: curve
+				interp: slope
+			}{
+				op: mul
+				amount: 6
+			}]
+		}
+	}{
+		type: RegionPart
+		name: virtuality-splash-entropy-subtitle
+		outline: false
+		layer: 161
+		color: F5945300
+		colorTo: F59453
+		xScl: 0.7
+		yScl: 0.7
+		x: 144
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0.15
+				end: 0.75
+			}{
+				op: curve
+				interp: slope
+			}{
+				op: mul
+				amount: 6
+			}]
+		}
+	}{
+		type: RegionPart
+		name: virtuality-splash-entropy-subtitle
+		outline: false
+		layer: 161
+		color: F5945300
+		colorTo: F59453
+		xScl: 0.7
+		yScl: 0.7
+		x: -144
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0.15
+				end: 0.75
+			}{
+				op: curve
+				interp: slope
+			}{
+				op: mul
+				amount: 6
+			}]
+		}
+	}{
+		type: RegionPart
+		name: virtuality-splash-entropy-subtitle
+		outline: false
+		layer: 161
+		color: F5945300
+		colorTo: F59453
+		xScl: 0.7
+		yScl: 0.7
+		x: -288
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0.15
+				end: 0.75
+			}{
+				op: curve
+				interp: slope
+			}{
+				op: mul
+				amount: 6
+			}]
+		}
+	}]
+}{
+	type: RegionPart
+	y: -20
+	moves: [{
+		x: -72
+		progress: life
+	}]
+	children: [{
+		type: RegionPart
+		name: virtuality-splash-entropy-subtitle
+		outline: false
+		layer: 161
+		color: F5945300
+		colorTo: F59453
+		xScl: 0.7
+		yScl: 0.7
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0.15
+				end: 0.75
+			}{
+				op: curve
+				interp: slope
+			}{
+				op: mul
+				amount: 6
+			}]
+		}
+	}{
+		type: RegionPart
+		name: virtuality-splash-entropy-subtitle
+		outline: false
+		layer: 161
+		color: F5945300
+		colorTo: F59453
+		xScl: 0.7
+		yScl: 0.7
+		x: 144
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0.15
+				end: 0.75
+			}{
+				op: curve
+				interp: slope
+			}{
+				op: mul
+				amount: 6
+			}]
+		}
+	}{
+		type: RegionPart
+		name: virtuality-splash-entropy-subtitle
+		outline: false
+		layer: 161
+		color: F5945300
+		colorTo: F59453
+		xScl: 0.7
+		yScl: 0.7
+		x: -144
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0.15
+				end: 0.75
+			}{
+				op: curve
+				interp: slope
+			}{
+				op: mul
+				amount: 6
+			}]
+		}
+	}{
+		type: RegionPart
+		name: virtuality-splash-entropy-subtitle
+		outline: false
+		layer: 161
+		color: F5945300
+		colorTo: F59453
+		xScl: 0.7
+		yScl: 0.7
+		x: 288
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0.15
+				end: 0.75
+			}{
+				op: curve
+				interp: slope
+			}{
+				op: mul
+				amount: 6
+			}]
+		}
+	}]
+}]

@@ -1,0 +1,288 @@
+hideDatabase: true
+type: missile
+lifetime: 420
+health: 750
+speed: 0
+rotateSpeed: 0
+physics: false
+bounded: false
+faceTarget: false
+targetable: false
+hittable: false
+drawCell: false
+groundLayer: -1
+createScorch: false
+deathSound: none
+deathExplosionEffect: none
+clipSize: 1024
+weapons: [{
+	type: Weapon
+	reload: 3
+	mirror: false
+	x: 0
+	shootX: -256
+	shootY: 32
+	shootCone: 360
+	recoil: 0
+	shootSound: none
+	alwaysShooting: true
+	aiControllable: false
+	bullet: {
+		type: RailBulletType
+		ignoreSpawnAngle: true
+		keepVelocity: false
+		length: 512
+		collides: false
+		collidesTiles: false
+		shootEffect: none
+		smokeEffect: none
+		pierceEffect: none
+		spawnBullets: [{
+			type: BulletType
+			collides: false
+			keepVelocity: false
+			speed: 0
+			lifetime: 0
+			despawnEffect: none
+			hitEffect: none
+			fragBullets: 1
+			fragAngle: 90
+			fragRandomSpread: 0
+			fragOffsetMin: 3
+			fragOffsetMax: 3
+			fragBullet: {
+				type: RailBulletType
+				keepVelocity: false
+				angleOffset: -90
+				length: 512
+				collidesTiles: false
+				pierceEffect: none
+			}
+		}{
+			type: BulletType
+			collides: false
+			keepVelocity: false
+			speed: 0
+			lifetime: 0
+			despawnEffect: none
+			hitEffect: none
+			fragBullets: 1
+			fragAngle: 90
+			fragRandomSpread: 0
+			fragOffsetMin: -3
+			fragOffsetMax: -3
+			fragBullet: {
+				type: RailBulletType
+				keepVelocity: false
+				angleOffset: -90
+				length: 512
+				collidesTiles: false
+				pierceEffect: none
+			}
+		}]
+	}
+}]
+parts: [{
+	type: RegionPart
+	outline: false
+	name: virtuality-mutiny
+	layer: 115
+	x: 240
+	y: 32
+}{
+	type: RegionPart
+	outline: false
+	name: virtuality-beam
+	layer: 116
+	y: 32
+	rotation: 90
+	x: -2
+	yScl: 60
+	color: 99CCFF3F
+	blending: additive
+}{
+	type: RegionPart
+	outline: false
+	name: virtuality-beam
+	layer: 116
+	xScl: 2
+	y: 32
+	rotation: 90
+	x: -2
+	yScl: 60
+	color: 99CCFF3F
+	blending: additive
+}{
+	type: EffectSpawnerPart
+	effectInterval: 1
+	y: 32
+	width: 512
+	effect: {
+		type: MultiEffect
+		effects: [{
+			type: ParticleEffect
+			lifetime: 10
+			particles: 4
+			length: 16
+			colorFrom: 99CCFF
+			colorTo: 99CCFF00
+			sizeFrom: 3
+			sizeTo: 4
+			spin: 2
+			interp: pow2Out
+			sizeInterp: linear
+			layer: 89.5
+			region: virtuality-electric
+		}{
+			type: ParticleEffect
+			lifetime: 15
+			particles: 4
+			length: 16
+			colorFrom: 99CCFF
+			colorTo: 99CCFF00
+			sizeFrom: 3
+			sizeTo: 4
+			spin: -3
+			interp: pow2Out
+			sizeInterp: linear
+			layer: 89.5
+			region: virtuality-electric
+		}]
+	}
+}{
+	type: RegionPart
+	outline: false
+	name: virtuality-smoketrail
+	layer: 116
+	y: 32
+	rotation: 90
+	yScl: 3.7
+	color: 99CCFF7F
+	colorTo: 99CCFF00
+	progress: {
+		type: time
+		op: loop
+		time: 32
+	}
+	blending: additive
+	moves: [{
+		x: -64
+		gy: 1
+		gx: 1
+		progress: {
+			type: time
+			op: loop
+			time: 32
+		}
+	}]
+}{
+	type: RegionPart
+	outline: false
+	name: virtuality-smoketrail
+	layer: 116
+	y: 32
+	rotation: 90
+	yScl: -3.7
+	color: 99CCFF7F
+	colorTo: 99CCFF00
+	progress: {
+		type: time
+		ops: [{
+			op: add
+			amount: 8
+		}{
+			op: loop
+			time: 32
+		}]
+	}
+	blending: additive
+	moves: [{
+		x: -64
+		gy: -1
+		gx: 1
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 8
+			}{
+				op: loop
+				time: 32
+			}]
+		}
+	}]
+}{
+	type: RegionPart
+	outline: false
+	name: virtuality-smoketrail
+	layer: 116
+	y: 32
+	rotation: 90
+	yScl: 3.7
+	xScl: -1
+	color: 99CCFF7F
+	colorTo: 99CCFF00
+	progress: {
+		type: time
+		ops: [{
+			op: add
+			amount: 16
+		}{
+			op: loop
+			time: 32
+		}]
+	}
+	blending: additive
+	moves: [{
+		x: -64
+		gy: 1
+		gx: -1
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 16
+			}{
+				op: loop
+				time: 32
+			}]
+		}
+	}]
+}{
+	type: RegionPart
+	outline: false
+	name: virtuality-smoketrail
+	layer: 116
+	y: 32
+	rotation: 90
+	yScl: -3.7
+	xScl: -1
+	color: 99CCFF7F
+	colorTo: 99CCFF00
+	progress: {
+		type: time
+		ops: [{
+			op: add
+			amount: 24
+		}{
+			op: loop
+			time: 32
+		}]
+	}
+	blending: additive
+	moves: [{
+		x: -64
+		gy: -1
+		gx: -1
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 24
+			}{
+				op: loop
+				time: 32
+			}]
+		}
+	}]
+}]

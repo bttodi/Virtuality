@@ -1,0 +1,417 @@
+hideDatabase: true
+type: missile
+lifetime: 420
+health: 750
+speed: 0
+rotateSpeed: 0
+physics: false
+bounded: false
+faceTarget: false
+targetable: false
+hittable: false
+drawCell: false
+groundLayer: -1
+createScorch: false
+deathSound: none
+deathExplosionEffect: none
+clipSize: 1024
+weapons: [{
+	type: Weapon
+	reload: 9999
+	mirror: false
+	x: 0
+	shootY: 0
+	shootCone: 180
+	shootSound: shootEclipse
+	soundPitchMin: 1.4
+	soundPitchMax: 1.5
+	alwaysShooting: true
+	predictTarget: false
+	shoot: {
+		firstShotDelay: 60
+		shotDelay: 90
+		shots: 6
+	}
+	bullet: {
+		type: BulletType
+		ignoreSpawnAngle: true
+		keepVelocity: false
+		collides: false
+		speed: 0
+		lifetime: 0
+		shootEffect: none
+		smokeEffect: none
+		despawnEffect: none
+		hitEffect: none
+		fragBullets: 6
+		fragRandomSpread: 0
+		fragAngle: 30
+		fragSpread: 60
+		fragOffsetMin: 0
+		fragOffsetMax: 0
+		fragBullet: {
+			type: RailBulletType
+			length: 512
+			keepVelocity: false
+			collidesTiles: false
+			pierceEffect: none
+			pointEffectSpace: 8
+			pointEffect: {
+				type: MultiEffect
+				effects: [{
+					type: SeqEffect
+					layer: 114
+					effects: [{
+						type: ParticleEffect
+						lifetime: 15
+						particles: 1
+						cone: 0
+						offset: 0
+						region: virtuality-hazard
+						length: 8
+						randLength: false
+						sizeFrom: 8
+						sizeTo: 8
+						colorFrom: FFFFFF
+						colorTo: 3180FF
+						interp: sineOut
+						layer: 114
+					}{
+						type: ParticleEffect
+						lifetime: 15
+						particles: 1
+						cone: 0
+						offset: 0
+						region: virtuality-hazard
+						baseLength: 8
+						length: 0
+						randLength: false
+						sizeFrom: 8
+						sizeTo: 8
+						colorFrom: 3180FF
+						colorTo: 3180FF00
+						layer: 114
+					}]
+				}{
+					type: ParticleEffect
+					lifetime: 20
+					particles: 1
+					baseLength: 8
+					length: 0
+					sizeFrom: 3
+					colorFrom: FFFFFF
+					colorTo: 3180FF
+					interp: sineOut
+					sizeInterp: sineIn
+					layer: 114
+					region: virtuality-square
+				}]
+			}
+			spawnBullets: [{
+				type: BulletType
+				collides: false
+				keepVelocity: false
+				speed: 0
+				lifetime: 0
+				despawnEffect: none
+				hitEffect: none
+				fragBullets: 1
+				fragAngle: 90
+				fragRandomSpread: 0
+				fragOffsetMin: 3
+				fragOffsetMax: 3
+				fragBullet: {
+					type: RailBulletType
+					angleOffset: -90
+					length: 512
+					collidesTiles: false
+					pierceEffect: none
+				}
+			}{
+				type: BulletType
+				collides: false
+				keepVelocity: false
+				speed: 0
+				lifetime: 0
+				despawnEffect: none
+				hitEffect: none
+				fragBullets: 1
+				fragAngle: 90
+				fragRandomSpread: 0
+				fragOffsetMin: -3
+				fragOffsetMax: -3
+				fragBullet: {
+					type: RailBulletType
+					angleOffset: -90
+					length: 512
+					collidesTiles: false
+					pierceEffect: none
+				}
+			}]
+		}
+	}
+}]
+parts: [{
+	type: RegionPart
+	outline: false
+	layer: -1
+	rotation: 30
+	children: [{
+		type: RegionPart
+		name: virtuality-gradient
+		outline: false
+		layer: 114.5
+		blending: additive
+		y: 64
+		xScl: 0.125
+		yScl: 2
+		color: 3180FF7F
+	}{
+		type: RegionPart
+		name: virtuality-gradient
+		outline: false
+		layer: 114.5
+		blending: additive
+		y: -64
+		xScl: 0.125
+		yScl: -2
+		color: 3180FF7F
+	}]
+}{
+	type: RegionPart
+	outline: false
+	layer: -1
+	rotation: 90
+	children: [{
+		type: RegionPart
+		name: virtuality-gradient
+		outline: false
+		layer: 114.5
+		blending: additive
+		y: 64
+		xScl: 0.125
+		yScl: 2
+		color: 3180FF7F
+	}{
+		type: RegionPart
+		name: virtuality-gradient
+		outline: false
+		layer: 114.5
+		blending: additive
+		y: -64
+		xScl: 0.125
+		yScl: -2
+		color: 3180FF7F
+	}]
+}{
+	type: RegionPart
+	outline: false
+	layer: -1
+	rotation: 150
+	children: [{
+		type: RegionPart
+		name: virtuality-gradient
+		outline: false
+		layer: 114.5
+		blending: additive
+		y: 64
+		xScl: 0.125
+		yScl: 2
+		color: 3180FF7F
+	}{
+		type: RegionPart
+		name: virtuality-gradient
+		outline: false
+		layer: 114.5
+		blending: additive
+		y: -64
+		xScl: 0.125
+		yScl: -2
+		color: 3180FF7F
+	}]
+}{
+	type: RegionPart
+	name: virtuality-argent-head
+	outline: false
+	layer: 115
+	moveRot: 360
+	progress: {
+		type: time
+		op: loop
+		time: 30
+	}
+}{
+	type: RegionPart
+	outline: false
+	name: virtuality-explosion
+	layer: 115.5
+	xScl: 0.5
+	yScl: 0.5
+	color: FFFFFF3F
+	blending: additive
+	moveRot: 360
+	progress: {
+		type: time
+		op: loop
+		time: 30
+	}
+}{
+	type: RegionPart
+	outline: false
+	name: virtuality-explosion
+	layer: 115.5
+	xScl: 0.5
+	yScl: 0.5
+	color: 3180FF5F
+	colorTo: 3180FF00
+	blending: additive
+	progress: {
+		type: time
+		op: loop
+		time: 18
+	}
+	moves: [{
+		gx: 0.5
+		gy: 0.5
+		progress: {
+			type: time
+			op: loop
+			time: 18
+		}
+	}]
+}{
+	type: RegionPart
+	outline: false
+	name: virtuality-explosion
+	layer: 115.5
+	xScl: 0.5
+	yScl: -0.5
+	color: 3180FF5F
+	colorTo: 3180FF00
+	blending: additive
+	progress: {
+		type: time
+		ops: [{
+			op: add
+			amount: 6
+		}{
+			op: loop
+			time: 18
+		}]
+	}
+	moves: [{
+		gx: 0.5
+		gy: -0.5
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 6
+			}{
+				op: loop
+				time: 18
+			}]
+		}
+	}]
+}{
+	type: RegionPart
+	outline: false
+	name: virtuality-explosion
+	layer: 115.5
+	xScl: -0.5
+	yScl: 0.5
+	color: 3180FF5F
+	colorTo: 3180FF00
+	blending: additive
+	progress: {
+		type: time
+		ops: [{
+			op: add
+			amount: 12
+		}{
+			op: loop
+			time: 18
+		}]
+	}
+	moves: [{
+		gx: -0.5
+		gy: 0.5
+		progress: {
+			type: time
+			ops: [{
+				op: add
+				amount: 12
+			}{
+				op: loop
+				time: 18
+			}]
+		}
+	}]
+}{
+	type: RegionPart
+	moveRot: 360
+	progress: {
+		type: time
+		op: loop
+		time: 30
+	}
+	children: [{
+		type: EffectSpawnerPart
+		x: -24
+		effectInterval: 1
+		effectRandRot: 360
+		effect: {
+			type: MultiEffect
+			effects: [{
+				type: ParticleEffect
+				particles: 3
+				region: virtuality-square
+				colorTo: FFFFFF00
+				lifetime: 6
+				sizeFrom: 2
+				baseLength: 2
+				length: 0
+				layer: 115.2
+			}{
+				type: ParticleEffect
+				particles: 3
+				region: virtuality-square
+				colorFrom: 3180FF
+				colorTo: 3180FF00
+				sizeFrom: 5
+				lifetime: 16
+				length: 0
+				layer: 115.1
+			}]
+		}
+	}{
+		type: EffectSpawnerPart
+		x: 24
+		effectInterval: 1
+		effectRandRot: 360
+		effect: {
+			type: MultiEffect
+			effects: [{
+				type: ParticleEffect
+				particles: 3
+				region: virtuality-square
+				colorTo: FFFFFF00
+				lifetime: 6
+				sizeFrom: 2
+				baseLength: 2
+				length: 0
+				layer: 115.2
+			}{
+				type: ParticleEffect
+				particles: 3
+				region: virtuality-square
+				colorFrom: 3180FF
+				colorTo: 3180FF00
+				sizeFrom: 5
+				lifetime: 16
+				length: 0
+				layer: 115.1
+			}]
+		}
+	}]
+}]

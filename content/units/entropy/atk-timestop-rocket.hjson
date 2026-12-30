@@ -1,0 +1,63 @@
+hideDatabase: true
+type: missile
+lifetime: 180
+health: 750
+speed: 0
+rotateSpeed: 0
+physics: false
+bounded: false
+faceTarget: false
+targetable: false
+hittable: false
+drawCell: false
+groundLayer: -1
+createScorch: false
+deathSound: none
+deathExplosionEffect: none
+clipSize: 1024
+parts: [{
+	type: RegionPart
+	name: virtuality-square
+	outline: false
+	xScl: 300
+	yScl: 300
+	color: FFFFFF00
+	colorTo: FFFFFF7F
+	layer: 220
+	progress: {
+		type: life
+		op: compress
+		start: 0
+		end: 0.1
+	}
+	moves: [{
+		x: 9999
+		progress: {
+			type: life
+			op: compress
+			start: 0.666666666666
+			end: 0.666666666667
+		}
+	}]
+}]
+weapons: [{
+	type: Weapon
+	reload: 9999
+	mirror: false
+	x: 0
+	shootY: 0
+	shootCone: 180
+	shootSound: shootMissileLong
+	alwaysShooting: true
+	predictTarget: false
+	inaccuracy: 180
+	shoot: {
+		firstShotDelay: 30
+		shotDelay: 3
+		shots: 10
+	}
+	bullet: {
+		type: BulletType
+		spawnUnit: virtuality-timestop-rocket
+	}
+}]

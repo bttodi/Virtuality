@@ -1,0 +1,10 @@
+hideDatabase: true
+research: {
+	parent: sector-7-entropy
+	objectives: [
+		{
+			type: SectorComplete
+			preset: sector-7-entropy
+		}
+	]
+}

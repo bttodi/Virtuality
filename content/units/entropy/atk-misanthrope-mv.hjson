@@ -1,0 +1,586 @@
+hideDatabase: true
+type: missile
+lifetime: 420
+health: 750
+speed: 0
+rotateSpeed: 0
+physics: false
+bounded: false
+faceTarget: false
+targetable: false
+hittable: false
+drawCell: false
+groundLayer: -1
+createScorch: false
+deathSound: none
+deathExplosionEffect: none
+clipSize: 1024
+weapons: [{
+	type: Weapon
+	reload: 9999
+	mirror: false
+	x: 0
+	shootY: 0
+	shootCone: 180
+	shootSound: none
+	alwaysShooting: true
+	predictTarget: false
+	xRand: 120
+	yRand: 64.5
+	bullet: {
+		type: BulletType
+		ignoreSpawnAngle: true
+		shootEffect: none
+		smokeEffect: none
+		speed: 0
+		spawnUnit: virtuality-atk-censor
+	}
+}{
+	type: Weapon
+	reload: 9999
+	mirror: false
+	x: 0
+	shootY: 0
+	shootCone: 180
+	shootSound: none
+	alwaysShooting: true
+	predictTarget: false
+	xRand: 240
+	yRand: 135
+	shoot: {
+		shots: 60
+		shotDelay: 4
+	}
+	bullet: {
+		type: BulletType
+		collides: false
+		ignoreSpawnAngle: true
+		shootEffect: none
+		smokeEffect: none
+		lifetime: 45
+		speed: 0
+		despawnEffect: none
+		despawnSound: shootSegment
+		parts: [{
+			type: RegionPart
+			outline: false
+			name: virtuality-square
+			xScl: 0
+			yScl: 8
+			// potentially problematic in the very short frame that the glitch effect is present nvm im putting it in front
+			layer: 120.11
+			color: 9785F27F
+			colorTo: 9785F200
+			blending: additive
+			progress: {
+				type: time
+				ops: [{
+					op: loop
+					time: 6.2831853
+				}{
+					op: compress
+					start: 0.75
+					end: 0.75000000000001
+				}]
+			}
+			moves: [{
+				gx: 8
+				progress: {
+					type: life
+					ops: [{
+						op: mul
+						amount: 420
+					}{
+						op: loop
+						time: 2.7182818
+					}{
+						op: compress
+						start: 0.25
+						end: 0.250000000000001
+					}]
+				}
+			}]
+		}]
+		fragBullets: 1
+		fragRandomSpread: 0
+		fragOffsetMin: 0
+		fragOffsetMax: 0
+		fragBullet: {
+			type: BulletType
+			ignoreSpawnAngle: true
+			shootEffect: none
+			smokeEffect: none
+			collidesTiles: false
+			lifetime: 12
+			speed: 0
+			despawnEffect: none
+			hitEffect: none
+			hitSize: 32
+			parts: [{
+				type: RegionPart
+				outline: false
+				name: virtuality-square
+				xScl: 8
+				yScl: 8
+				layer: 115
+				color: FFFFFF
+				colorTo: FFFFFF00
+				progress: {
+					type: life
+					op: curve
+					interp: pow2Out
+				}
+			}]
+		}
+	}
+}]
+parts: [{
+	type: RegionPart
+	outline: false
+	name: virtuality-trees
+	layer: 114
+}{
+	type: RegionPart
+	outline: false
+	name: virtuality-trees-mask
+	layer: 116
+	color: 1F1C33
+}
+//////////////////////////////////////////////////////// STATIC EFFECT
+{
+	type: RegionPart
+	outline: false
+	name: virtuality-tv
+	color: FFFFFF
+	colorTo: FFFFFF0F
+	layer: 118
+	progress: {
+		type: life
+		op: compress
+		start: 0
+		end: 0.025
+	}
+	moves: [{
+		gx: -2
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 4
+			}{
+				op: compress
+				start: 0
+				end: 0.0000000001
+			}]
+		}
+	}{
+		gx: 2
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 4
+			}{
+				op: compress
+				start: 0.5
+				end: 0.50000000001
+			}]
+		}
+	}{
+		gx: -1
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 7
+			}{
+				op: compress
+				start: 0
+				end: 0.0000000001
+			}]
+		}
+	}{
+		gx: 1
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 7
+			}{
+				op: compress
+				start: 0.5
+				end: 0.50000000001
+			}]
+		}
+	}{
+		gy: -2
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 3
+			}{
+				op: compress
+				start: 0
+				end: 0.0000000001
+			}]
+		}
+	}{
+		gy: 2
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 3
+			}{
+				op: compress
+				start: 0.5
+				end: 0.50000000001
+			}]
+		}
+	}{
+		gy: -2
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 11
+			}{
+				op: compress
+				start: 0
+				end: 0.0000000001
+			}]
+		}
+	}{
+		gy: 2
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 11
+			}{
+				op: compress
+				start: 0.5
+				end: 0.50000000001
+			}]
+		}
+	}]
+}
+//////////////////////////////////////////////////////// GLITCH EFFECT
+{
+	type: RegionPart
+	layer: -1
+	outline: false
+	xScl: 0
+	moves: [{
+		gx: 1
+		progress: {
+			type: life
+			op: compress
+			start: 0.175
+			end: 0.175000000000000001
+		}
+	}{
+		gx: -1
+		progress: {
+			type: life
+			op: compress
+			start: 0.2
+			end: 0.2000000000000001
+		}
+	}{
+		gx: 1
+		progress: {
+			type: life
+			op: compress
+			start: 0.375
+			end: 0.375000000000000001
+		}
+	}{
+		gx: -1
+		progress: {
+			type: life
+			op: compress
+			start: 0.4
+			end: 0.4000000000000001
+		}
+	}]
+	children: [{
+		type: RegionPart
+		outline: false
+		name: virtuality-abstract
+		layer: 115.1
+		progress: {
+			type: life
+			op: compress
+			start: 0
+			end: 0.025
+		}
+		moves: [{
+			gx: -2
+			progress: {
+				type: time
+				ops: [{
+					op: loop
+					time: 4
+				}{
+					op: compress
+					start: 0
+					end: 0.0000000001
+				}]
+			}
+		}{
+			gx: 2
+			progress: {
+				type: time
+				ops: [{
+					op: loop
+					time: 4
+				}{
+					op: compress
+					start: 0.5
+					end: 0.50000000001
+				}]
+			}
+		}{
+			gx: -1
+			progress: {
+				type: time
+				ops: [{
+					op: loop
+					time: 7
+				}{
+					op: compress
+					start: 0
+					end: 0.0000000001
+				}]
+			}
+		}{
+			gx: 1
+			progress: {
+				type: time
+				ops: [{
+					op: loop
+					time: 7
+				}{
+					op: compress
+					start: 0.5
+					end: 0.50000000001
+				}]
+			}
+		}{
+			gy: -2
+			progress: {
+				type: time
+				ops: [{
+					op: loop
+					time: 3
+				}{
+					op: compress
+					start: 0
+					end: 0.0000000001
+				}]
+			}
+		}{
+			gy: 2
+			progress: {
+				type: time
+				ops: [{
+					op: loop
+					time: 3
+				}{
+					op: compress
+					start: 0.5
+					end: 0.50000000001
+				}]
+			}
+		}]
+	}]
+}{
+	type: RegionPart
+	layer: -1
+	outline: false
+	xScl: 0
+	moves: [{
+		gx: 1
+		progress: {
+			type: life
+			op: compress
+			start: 0.7
+			end: 0.7000000000000001
+		}
+	}{
+		gx: -1
+		progress: {
+			type: life
+			op: compress
+			start: 0.8
+			end: 0.8000000000000001
+		}
+	}]
+	children: [{
+		type: RegionPart
+		outline: false
+		name: virtuality-abstract
+		layer: 119.1
+		progress: {
+			type: life
+			op: compress
+			start: 0
+			end: 0.025
+		}
+		moves: [{
+			gx: -2
+			progress: {
+				type: time
+				ops: [{
+					op: loop
+					time: 4
+				}{
+					op: compress
+					start: 0
+					end: 0.0000000001
+				}]
+			}
+		}{
+			gx: 2
+			progress: {
+				type: time
+				ops: [{
+					op: loop
+					time: 4
+				}{
+					op: compress
+					start: 0.5
+					end: 0.50000000001
+				}]
+			}
+		}{
+			gx: -2
+			progress: {
+				type: time
+				ops: [{
+					op: loop
+					time: 7
+				}{
+					op: compress
+					start: 0
+					end: 0.0000000001
+				}]
+			}
+		}{
+			gx: 2
+			progress: {
+				type: time
+				ops: [{
+					op: loop
+					time: 7
+				}{
+					op: compress
+					start: 0.5
+					end: 0.50000000001
+				}]
+			}
+		}{
+			gy: -2
+			progress: {
+				type: time
+				ops: [{
+					op: loop
+					time: 3
+				}{
+					op: compress
+					start: 0
+					end: 0.0000000001
+				}]
+			}
+		}{
+			gy: 2
+			progress: {
+				type: time
+				ops: [{
+					op: loop
+					time: 3
+				}{
+					op: compress
+					start: 0.5
+					end: 0.50000000001
+				}]
+			}
+		}]
+	}]
+}
+//////////////////////////////////////////////////////// BLURRY TEXT
+{
+	type: RegionPart
+	outline: false
+	xScl: 0
+	moves: [{
+		gx: 1
+		progress: {
+			type: life
+			op: compress
+			start: 0.2
+			end: 0.2000000000000001
+		}
+	}{
+		gx: -1
+		progress: {
+			type: life
+			op: compress
+			start: 0.4
+			end: 0.4000000000000001
+		}
+	}{
+		y: 270
+		progress: {
+			type: time
+			op: loop
+			time: 1200
+		}
+	}]
+	children: [{
+		type: RegionPart
+		outline: false
+		layer: 115
+		name: virtuality-blurrytext
+	}{
+		type: RegionPart
+		outline: false
+		layer: 115
+		name: virtuality-blurrytext
+		y: -270
+	}]
+}{
+	type: RegionPart
+	outline: false
+	xScl: 0
+	moves: [{
+		gx: 1
+		progress: {
+			type: life
+			op: compress
+			start: 0.8
+			end: 0.8000000000000001
+		}
+	}{
+		y: 270
+		progress: {
+			type: time
+			op: loop
+			time: 240
+		}
+	}]
+	children: [{
+		type: RegionPart
+		outline: false
+		layer: 119
+		name: virtuality-blurrytext
+	}{
+		type: RegionPart
+		outline: false
+		layer: 119
+		name: virtuality-blurrytext
+		y: -270
+	}]
+}]

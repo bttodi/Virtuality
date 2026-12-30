@@ -1,0 +1,445 @@
+hideDatabase: true
+type: missile
+lifetime: 420
+health: 750
+speed: 0
+rotateSpeed: 0
+physics: false
+bounded: false
+faceTarget: false
+targetable: false
+hittable: false
+drawCell: false
+groundLayer: -1
+createScorch: false
+deathSound: none
+deathExplosionEffect: none
+clipSize: 1024
+weapons: [{
+	type: Weapon
+	reload: 9999
+	mirror: false
+	x: 0
+	shootY: 0
+	shootCone: 180
+	shootSound: shootNavanax
+	soundPitchMin: 2
+	soundPitchMax: 2
+	alwaysShooting: true
+	predictTarget: false
+	shoot: {
+		firstShotDelay: 60
+		shotDelay: 150
+		shots: 3
+	}
+	bullet: {
+		type: BulletType
+		ignoreSpawnAngle: true
+		keepVelocity: false
+		collides: false
+		speed: 0
+		lifetime: 0
+		shootEffect: none
+		smokeEffect: none
+		despawnEffect: none
+		hitEffect: none
+		fragBullets: 9
+		fragRandomSpread: 15
+		fragSpread: 40
+		fragOffsetMin: 48
+		fragOffsetMax: 128
+		fragLifeMax: 1.1
+		fragBullet: {
+			type: BulletType
+			collides: false
+			speed: 0
+			lifetime: 90
+			despawnEffect: none
+			hitEffect: none
+			fragBullets: 15
+			fragVelocityMin: 0.8
+			fragRandomSpread: 0
+			fragSpread: 19.2
+			fragOffsetMin: 0
+			fragOffsetMax: 0
+			despawnEffect: {
+				type: SoundEffect
+				sound: explosionNavanax
+				effect: none
+				minPitch: 2
+				maxPitch: 2
+			}
+			spawnBullets: [{
+				type: BulletType
+				ignoreSpawnAngle: true
+				collides: false
+				hitEffect: none
+				despawnEffect: none
+				lifetime: 120
+				speed: 0
+				parts: [{
+					type: RegionPart
+					outline: false
+					name: virtuality-glow
+					color: 7FBFFF
+					colorTo: 7FBFFF00
+					layer: 115.1
+					blending: additive
+					xScl: 0.35
+					yScl: 0
+					progress: {
+						type: life
+						op: compress
+						start: 0.8
+						end: 1
+					}
+					moves: [{
+						gy: 0.35
+						progress: {
+							type: life
+							op: compress
+							start: 0.8
+							end: 0.80000000001
+						}
+					}{
+						gx: -0.35
+						gy: -0.35
+						progress: {
+							type: life
+							op: compress
+							start: 0.8
+							end: 1
+						}
+					}]
+				}{
+					type: RegionPart
+					outline: false
+					name: virtuality-glow
+					color: 7FBFFF
+					colorTo: 7FBFFF00
+					layer: 115.1
+					blending: additive
+					xScl: 0.35
+					yScl: 0
+					progress: {
+						type: life
+						op: compress
+						start: 0.8
+						end: 1
+					}
+					moves: [{
+						gy: 0.35
+						progress: {
+							type: life
+							op: compress
+							start: 0.8
+							end: 0.80000000001
+						}
+					}{
+						gx: -0.35
+						gy: -0.35
+						progress: {
+							type: life
+							op: compress
+							start: 0.8
+							end: 1
+						}
+					}]
+				}{
+					type: RegionPart
+					outline: false
+					layer: 115
+					name: virtuality-flare2
+					xScl: 0.75
+					yScl: 0
+					blending: additive
+					color: 7F0000
+					y: 0.5
+					moves: [{
+						gy: 0.75
+						progress: {
+							type: life
+							op: compress
+							start: 0.8
+							end: 0.80000000001
+						}
+					}{
+						gx: -0.75
+						gy: -0.75
+						y: -0.5
+						progress: {
+							type: life
+							op: compress
+							start: 0.8
+							end: 1
+						}
+					}]
+				}{
+					type: RegionPart
+					outline: false
+					layer: 115
+					name: virtuality-flare2
+					xScl: 0.75
+					yScl: 0
+					blending: additive
+					color: 00BF00
+					moves: [{
+						gy: 0.75
+						progress: {
+							type: life
+							op: compress
+							start: 0.8
+							end: 0.80000000001
+						}
+					}{
+						gx: -0.75
+						gy: -0.75
+						progress: {
+							type: life
+							op: compress
+							start: 0.8
+							end: 1
+						}
+					}]
+				}{
+					type: RegionPart
+					outline: false
+					layer: 115
+					name: virtuality-flare2
+					xScl: 0.75
+					yScl: 0
+					blending: additive
+					color: 0000FF
+					y: -0.5
+					moves: [{
+						gy: 0.75
+						progress: {
+							type: life
+							op: compress
+							start: 0.8
+							end: 0.80000000001
+						}
+					}{
+						gx: -0.75
+						gy: -0.75
+						y: 0.5
+						progress: {
+							type: life
+							op: compress
+							start: 0.8
+							end: 1
+						}
+					}]
+				}]
+			}]
+			fragBullet: {
+				type: BulletType
+				collidesTiles: false
+				speed: 8
+				lifetime: 60
+				despawnEffect: none
+				hitEffect: none
+				trailColor: 99CCFF
+				trailLength: 4
+				parts: [{
+					type: RegionPart
+					outline: false
+					name: virtuality-icespike
+					layer: 115
+					y: 4
+				}{
+					type: RegionPart
+					outline: false
+					name: virtuality-glow
+					color: 7FBFFF3F
+					layer: 115.1
+					blending: additive
+					xScl: 0.35
+					yScl: 0.35
+					y: 4
+				}]
+				trailInterval: 3
+				trailEffect: {
+					type: ParticleEffect
+					particles: 1
+					lifetime: 60
+					layer: 114
+					baseLength: 4
+					length: 4
+					sizeInterp: circleIn
+					colorFrom: CCE5FF
+					colorTo: 7FBFFF3F
+					sizeFrom: 0.5
+					clip: 64
+				}
+			}
+			parts: [{
+				type: RegionPart
+				outline: false
+				name: virtuality-glow
+				color: 7FBFFF00
+				colorTo: 7FBFFF3F
+				layer: 115.1
+				blending: additive
+				xScl: 0.35
+				yScl: 0.35
+				progress: {
+					type: life
+					op: compress
+					start: 0.5
+					end: 1
+				}
+			}{
+				type: RegionPart
+				outline: false
+				name: virtuality-glow
+				color: 7FBFFF00
+				colorTo: 7FBFFF3F
+				layer: 115.1
+				blending: additive
+				xScl: 0.65
+				yScl: 0.65
+				progress: {
+					type: life
+					op: compress
+					start: 0.5
+					end: 1
+				}
+			}{
+				type: RegionPart
+				outline: false
+				name: virtuality-icespike
+				color: FFFFFF00
+				colorTo: FFFFFF
+				layer: 115
+				y: 14
+				progress: {
+					type: life
+					op: compress
+					start: 0
+					end: 0.5
+				}
+				moves: [{
+					y: -4
+					progress: {
+						type: life
+						op: curve
+						interp: circleOut
+					}
+				}]
+			}{
+				type: RegionPart
+				outline: false
+				layer: -1
+				rotation: 60
+				children: [{
+					type: RegionPart
+					outline: false
+					name: virtuality-icespike
+					color: FFFFFF00
+					colorTo: FFFFFF
+					layer: 115
+					y: 14
+					progress: {
+						type: life
+						op: compress
+						start: 0
+						end: 0.5
+					}
+					moves: [{
+						y: -4
+						progress: {
+							type: life
+							op: curve
+							interp: circleOut
+						}
+					}]
+				}]
+			}{
+				type: RegionPart
+				outline: false
+				layer: -1
+				rotation: 120
+				children: [{
+					type: RegionPart
+					outline: false
+					name: virtuality-icespike
+					color: FFFFFF00
+					colorTo: FFFFFF
+					layer: 115
+					y: 14
+					progress: {
+						type: life
+						op: compress
+						start: 0
+						end: 0.5
+					}
+					moves: [{
+						y: -4
+						progress: {
+							type: life
+							op: curve
+							interp: circleOut
+						}
+					}]
+				}]
+			}{
+				type: RegionPart
+				outline: false
+				layer: -1
+				rotation: -60
+				children: [{
+					type: RegionPart
+					outline: false
+					name: virtuality-icespike
+					color: FFFFFF00
+					colorTo: FFFFFF
+					layer: 115
+					y: 14
+					progress: {
+						type: life
+						op: compress
+						start: 0
+						end: 0.5
+					}
+					moves: [{
+						y: -4
+						progress: {
+							type: life
+							op: curve
+							interp: circleOut
+						}
+					}]
+				}]
+			}{
+				type: RegionPart
+				outline: false
+				layer: -1
+				rotation: -120
+				children: [{
+					type: RegionPart
+					outline: false
+					name: virtuality-icespike
+					color: FFFFFF00
+					colorTo: FFFFFF
+					layer: 115
+					y: 14
+					progress: {
+						type: life
+						op: compress
+						start: 0
+						end: 0.5
+					}
+					moves: [{
+						y: -4
+						progress: {
+							type: life
+							op: curve
+							interp: circleOut
+						}
+					}]
+				}]
+			}]
+		}
+	}
+}]

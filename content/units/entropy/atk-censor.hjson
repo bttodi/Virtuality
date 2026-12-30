@@ -1,0 +1,241 @@
+hideDatabase: true
+type: missile
+lifetime: 420
+health: 750
+speed: 0
+rotateSpeed: 0
+physics: false
+bounded: false
+faceTarget: false
+targetable: false
+hittable: false
+drawCell: false
+groundLayer: -1
+createScorch: false
+deathSound: none
+deathExplosionEffect: none
+clipSize: 1024
+weapons: [{
+	type: Weapon
+	reload: 9999
+	mirror: false
+	x: 0
+	y: 34
+	shootY: 0
+	shootCone: 180
+	shootSound: none
+	alwaysShooting: true
+	predictTarget: false
+	shoot: {
+		type: ShootMulti
+		source: {
+			firstShotDelay: 336
+			shotDelay: 6
+			shots: 12
+		}
+		dest: [{
+			type: ShootAlternate
+			barrels: 64
+			shots: 64
+			spread: 6
+		}]
+	}
+	bullet: {
+		type: BulletType
+		ignoreSpawnAngle: true
+		collides: false
+		lifetime: 0
+		speed: 0
+		shootEffect: none
+		smokeEffect: none
+		despawnEffect: none
+		spawnBullets: [{
+			type: RailBulletType
+			collidesTiles: false
+			length: 256
+			pierceEffect: none
+			angleOffset: 0
+			randomAngleOffset: 1
+		}]
+	}
+}{
+	type: Weapon
+	reload: 9999
+	mirror: false
+	x: 0
+	y: -34
+	shootY: 0
+	shootCone: 180
+	shootSound: none
+	alwaysShooting: true
+	predictTarget: false
+	shoot: {
+		type: ShootMulti
+		source: {
+			firstShotDelay: 336
+			shotDelay: 6
+			shots: 12
+		}
+		dest: [{
+			type: ShootAlternate
+			barrels: 64
+			shots: 64
+			spread: 6
+		}]
+	}
+	bullet: {
+		type: BulletType
+		ignoreSpawnAngle: true
+		collides: false
+		lifetime: 0
+		speed: 0
+		shootEffect: none
+		smokeEffect: none
+		despawnEffect: none
+		spawnBullets: [{
+			type: RailBulletType
+			collidesTiles: false
+			length: 256
+			pierceEffect: none
+			angleOffset: 180
+			randomAngleOffset: 1
+		}]
+	}
+}{
+	type: Weapon
+	reload: 9999
+	mirror: false
+	x: 34
+	shootY: 0
+	shootCone: 180
+	shootSound: none
+	alwaysShooting: true
+	predictTarget: false
+	baseRotation: 90
+	shoot: {
+		type: ShootMulti
+		source: {
+			firstShotDelay: 336
+			shotDelay: 6
+			shots: 12
+		}
+		dest: [{
+			type: ShootAlternate
+			barrels: 16
+			shots: 16
+			spread: 4
+		}]
+	}
+	bullet: {
+		type: BulletType
+		ignoreSpawnAngle: true
+		collides: false
+		lifetime: 0
+		speed: 0
+		shootEffect: none
+		smokeEffect: none
+		despawnEffect: none
+		spawnBullets: [{
+			type: RailBulletType
+			collidesTiles: false
+			length: 256
+			pierceEffect: none
+			angleOffset: 270
+			randomAngleOffset: 1
+		}]
+	}
+}{
+	type: Weapon
+	reload: 9999
+	mirror: false
+	x: -34
+	shootY: 0
+	shootCone: 180
+	shootSound: none
+	alwaysShooting: true
+	predictTarget: false
+	baseRotation: 90
+	shoot: {
+		type: ShootMulti
+		source: {
+			firstShotDelay: 336
+			shotDelay: 6
+			shots: 12
+		}
+		dest: [{
+			type: ShootAlternate
+			barrels: 16
+			shots: 16
+			spread: 4
+		}]
+	}
+	bullet: {
+		type: BulletType
+		ignoreSpawnAngle: true
+		collides: false
+		lifetime: 0
+		speed: 0
+		shootEffect: none
+		smokeEffect: none
+		despawnEffect: none
+		spawnBullets: [{
+			type: RailBulletType
+			collidesTiles: false
+			length: 256
+			pierceEffect: none
+			angleOffset: 90
+			randomAngleOffset: 1
+		}]
+	}
+}]
+parts: [{
+	type: RegionPart
+	outline: false
+	name: virtuality-square
+	xScl: 0
+	yScl: 16
+	layer: 120.1
+	color: 000000
+	moves: [{
+		gx: 16
+		progress: {
+			type: life
+			op: compress
+			start: 0.4
+			end: 0.4000000000000001
+		}
+	}]
+}{
+	type: RegionPart
+	outline: false
+	name: virtuality-drip
+	layer: 120.1
+	color: 000000
+	xScl: 0
+	yScl: 0.5
+	rotation: 90
+	x: 32
+	moves: [{
+		gx: 1
+		progress: {
+			type: life
+			op: compress
+			start: 0.8
+			end: 0.8000000000000001
+		}
+	}{
+		x: 16
+		gy: 0.25
+		progress: {
+			type: life
+			ops: [{
+				op: compress
+				start: 0.8
+				end: 1
+			}{
+				op: curve
+				interp: pow2Out
+			}]
+		}
+	}]
+}]

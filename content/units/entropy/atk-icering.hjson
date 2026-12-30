@@ -1,0 +1,134 @@
+hideDatabase: true
+type: missile
+lifetime: 420
+health: 750
+speed: 0
+rotateSpeed: 0
+physics: false
+bounded: false
+faceTarget: false
+targetable: false
+hittable: false
+drawCell: false
+groundLayer: -1
+createScorch: false
+deathSound: none
+deathExplosionEffect: none
+clipSize: 1024
+weapons: [{
+	type: Weapon
+	reload: 60
+	mirror: false
+	x: 0
+	shootY: 0
+	shootCone: 180
+	shootSound: blockExplodeWall
+	soundPitchMin: 2
+	soundPitchMax: 2
+	alwaysShooting: true
+	predictTarget: false
+	shoot: {
+		firstShotDelay: 30
+		type: ShootSpread
+		shots: 120
+		spread: 3
+	}
+	bullet: {
+		type: BulletType
+		collidesTiles: false
+		lifeScaleRandMax: 1.2
+		speed: 1
+		lifetime: 60
+		despawnEffect: none
+		hitEffect: none
+		parts: [{
+			type: RegionPart
+			outline: false
+			name: virtuality-icespike
+			layer: 115
+			y: 4
+		}{
+			type: RegionPart
+			outline: false
+			name: virtuality-glow
+			color: 7FBFFF3F
+			layer: 115.1
+			blending: additive
+			y: 4
+			xScl: 0.35
+			yScl: 0.35
+		}]
+		fragBullets: 1
+		fragRandomSpread: 0
+		fragVelocityMin: 1
+		fragOffsetMax: 0
+		fragOffsetMin: 0
+		fragLifeMin: 0.75
+		pierce: true
+		fragOnHit: false
+		fragBullet: {
+			type: BulletType
+			collides: false
+			speed: 1
+			lifetime: 90
+			despawnEffect: none
+			hitEffect: none
+			parts: [{
+				type: RegionPart
+				outline: false
+				name: virtuality-icespike
+				color: FFFFFF7F
+				layer: 115
+				y: 4
+			}]
+			fragBullets: 1
+			fragRandomSpread: 0
+			fragVelocityMin: 1
+			fragOffsetMax: 0
+			fragOffsetMin: 0
+			pierce: true
+			fragOnHit: false
+			fragBullet: {
+				type: BulletType
+				collidesTiles: false
+				speed: 1
+				lifetime: 120
+				despawnEffect: none
+				hitEffect: none
+				hitSize: 12
+				drag: -0.025
+				trailInterval: 3
+				trailEffect: {
+					type: ParticleEffect
+					particles: 1
+					lifetime: 60
+					layer: 114
+					baseLength: 4
+					length: 4
+					sizeInterp: circleIn
+					colorFrom: CCE5FF
+					colorTo: 7FBFFF3F
+					sizeFrom: 0.5
+					clip: 64
+				}
+				parts: [{
+					type: RegionPart
+					outline: false
+					name: virtuality-icespike
+					layer: 115
+					y: 4
+				}{
+					type: RegionPart
+					outline: false
+					name: virtuality-glow
+					color: 7FBFFF3F
+					layer: 115.1
+					blending: additive
+					y: 4
+					xScl: 0.35
+					yScl: 0.35
+				}]
+			}
+		}
+	}
+}]

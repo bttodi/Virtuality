@@ -1,0 +1,243 @@
+hideDatabase: true
+type: missile
+lifetime: 420
+health: 750
+speed: 0
+rotateSpeed: 0
+physics: false
+bounded: false
+faceTarget: false
+targetable: false
+hittable: false
+drawCell: false
+groundLayer: -1
+createScorch: false
+deathSound: none
+deathExplosionEffect: none
+clipSize: 1024
+weapons: [{
+	type: Weapon
+	reload: 9999
+	mirror: false
+	x: 256
+	shootY: 0
+	yRand: 128
+	shootCone: 180
+	shootSound: shootRetusa
+	alwaysShooting: true
+	predictTarget: false
+	shoot: {
+		shots: 12
+		shotDelay: 20
+	}
+	bullet: {
+		type: BulletType
+		ignoreSpawnAngle: true
+		collides: false
+		lifetime: 0
+		speed: 0
+		shootEffect: none
+		smokeEffect: none
+		despawnEffect: none
+		spawnBullets: [{
+			type: BulletType
+			angleOffset: 180
+			collidesTiles: false
+			lifetime: 180
+			pierce: true
+			hitEffect: none
+			despawnEffect: none
+			weaveScale: 8
+			weaveMag: 5
+			speed: 4
+			trailInterval: 1
+			trailEffect: {
+				type: ParticleEffect
+				particles: 3
+				lifetime: 40
+				layer: 114
+				baseLength: 2
+				length: 4
+				sizeInterp: circleIn
+				colorFrom: CCE5FF
+				colorTo: 7FBFFF3F
+				sizeFrom: 2
+				clip: 64
+			}
+			bulletInterval: 1
+			intervalRandomSpread: 0
+			intervalBullet: {
+				type: BulletType
+				speed: 0
+				collidesTiles: false
+				lifetime: 30
+				despawnEffect: none
+				hitEffect: none
+				spawnBullets: [{
+					type: BulletType
+					speed: 0
+					collides: false
+					lifetime: 48
+					despawnEffect: none
+					parts: [{
+						type: RegionPart
+						outline: false
+						name: circle-shadow
+						layer: 114.1
+						blending: additive
+						xScl: 0.15
+						yScl: 0.5
+						y: -4
+						color: 5F8FBF3F
+						colorTo: 5F8FBF00
+						progress: life
+						moves: [{
+							gx: -0.075
+							gy: -0.25
+							progress: life
+						}]
+					}{
+						type: RegionPart
+						outline: false
+						name: circle-shadow
+						layer: 114.1
+						blending: additive
+						xScl: 0.15
+						yScl: 0.5
+						color: 5F8FBF00
+						colorTo: 5F8FBF7F
+						progress: {
+							type: life
+							op: compress
+							start: 0
+							end: 0.2
+						}
+						moves: [{
+							gx: -0.15
+							gy: -0.5
+							progress: {
+								type: life
+								op: compress
+								start: 0
+								end: 0.5
+							}
+						}]
+					}]
+				}]
+			}
+		}]
+	}
+}]
+parts: [{
+	type: RegionPart
+	outline: false
+	layer: -1
+	moves: [{
+		y: -1024
+		progress: {
+			type: life
+			op: compress
+			start: 0.7
+			end: 0.70000000000001
+		}
+	}]
+	children: [{
+		type: EffectSpawnerPart
+		y: -140
+		width: 512
+		effectInterval: 1
+		effectRot: 15
+		effect: {
+			type: ParticleEffect
+			particles: 3
+			lifetime: 120
+			layer: 114
+			length: 96
+			cone: 30
+			sizeInterp: circleIn
+			colorFrom: CCE5FF
+			colorTo: 7FBFFF3F
+			sizeFrom: 3
+			clip: 64
+		}
+	}{
+		type: EffectSpawnerPart
+		y: 140
+		width: 512
+		effectInterval: 1
+		effectRot: 165
+		effect: {
+			type: ParticleEffect
+			particles: 3
+			lifetime: 120
+			layer: 114
+			length: 96
+			cone: 30
+			sizeInterp: circleIn
+			colorFrom: CCE5FF
+			colorTo: 7FBFFF3F
+			sizeFrom: 3
+			clip: 64
+		}
+	}{
+		type: EffectSpawnerPart
+		y: -140
+		width: 512
+		effectInterval: 27.182818
+		effectRandRot: 180
+		effect: {
+			type: ParticleEffect
+			particles: 1
+			lifetime: 90
+			layer: 114
+			length: 0
+			region: virtuality-ripplethin
+			sizeInterp: pow2Out
+			colorFrom: FFFFFF
+			colorTo: CCE5FF00
+			sizeFrom: 0
+			sizeTo: 64
+			clip: 64
+		}
+	}{
+		type: EffectSpawnerPart
+		y: 140
+		width: 512
+		effectInterval: 31.415926
+		effectRandRot: 180
+		effect: {
+			type: ParticleEffect
+			particles: 1
+			lifetime: 90
+			layer: 114
+			length: 0
+			region: virtuality-ripplethin
+			sizeInterp: pow2Out
+			colorFrom: FFFFFF
+			colorTo: CCE5FF00
+			sizeFrom: 0
+			sizeTo: 64
+			clip: 64
+		}
+	}{
+		type: EffectSpawnerPart
+		width: 512
+		height: 270
+		effectInterval: 16.18033
+		effectRandRot: 180
+		effect: {
+			type: ParticleEffect
+			particles: 1
+			lifetime: 90
+			layer: 114
+			length: 0
+			region: virtuality-ripplethin
+			sizeInterp: pow2Out
+			colorFrom: FFFFFF
+			colorTo: 7FBFFF00
+			sizeFrom: 0
+			sizeTo: 64
+			clip: 64
+		}
+	}]
+}]

@@ -1,0 +1,38 @@
+hideDatabase: true
+show: false
+parentizeEffect: true
+parentizeApplyEffect: true
+permanent: true
+applyExtend: false
+applyEffect: {
+	type: MultiEffect
+	effects: [{
+		type: ParticleEffect
+		particles: 1
+		region: virtuality-flare2
+		cone: 0
+		lifetime: 60
+		randLength: false
+		colorFrom: FFD37F
+		colorTo: FFD37F
+		layer: 95
+		sizeFrom: 32
+		sizeTo: 0
+		length: 0
+		interp: pow2In
+	}{
+		type: ParticleEffect
+		particles: 1
+		region: virtuality-flare2
+		cone: 0
+		lifetime: 60
+		randLength: false
+		colorFrom: FFFFFF
+		colorTo: FFD37F
+		layer: 96
+		sizeFrom: 16
+		sizeTo: 0
+		length: 0
+		interp: pow2In
+	}]
+}

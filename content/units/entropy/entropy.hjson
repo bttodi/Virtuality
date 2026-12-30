@@ -1,0 +1,153 @@
+hideDatabase: true
+health: 4000
+hitSize: 32
+speed: 0
+rotateSpeed: 0
+drag: 0.1
+physics: false
+bounded: false
+groundLayer: -1
+drawCell: false
+outlineColor: F59453
+softShadowScl: 0
+deathSound: explosionCore
+deathExplosionEffect: none
+weapons: [{
+	type: Weapon
+	mirror: false
+	reload: 3
+	x: 0
+	shootY: 4
+	xRand: 4
+	shootCone: 180
+	shootSound: none
+	alwaysShooting: true
+	predictTarget: false
+	bullet: {
+		type: BulletType
+		ignoreSpawnAngle: true
+		collides: false
+		shootEffect: none
+		smokeEffect: none
+		hitEffect: none
+		despawnEffect: none
+		spawnBullets: [{
+			type: BulletType
+			keepVelocity: false
+			collides: false
+			hitEffect: none
+			despawnEffect: none
+			velocityScaleRandMin: 0.3
+			angleOffset: 90
+			randomAngleOffset: 20
+			parts: [{
+				type: RegionPart
+				name: virtuality-dustcloud
+				color: FFD37F3F
+				colorTo: F5945300
+				layer: 149.9
+				outline: false
+				xScl: 0.2
+				yScl: 0.2
+				blending: additive
+				moves: [{
+					rot: 360
+					progress: {
+						type: time
+						ops: [{
+							op: loop
+							time: 670
+						}]
+					}
+				}]
+			}]
+		}{
+			type: BulletType
+			keepVelocity: false
+			lifetime: 90
+			speed: 2
+			collides: false
+			hitEffect: none
+			despawnEffect: none
+			velocityScaleRandMin: 0.3
+			angleOffset: 90
+			randomAngleOffset: 20
+			parts: [{
+				type: RegionPart
+				name: virtuality-dustcloud
+				color: 3636365F
+				colorTo: 36363600
+				layer: 149.8
+				outline: false
+				xScl: 0.2
+				yScl: 0.2
+				moves: [{
+					gx: 0.3
+					gy: 0.3
+					progress: life
+				}{
+					rot: 360
+					progress: {
+						type: time
+						ops: [{
+							op: loop
+							time: 670
+						}]
+					}
+				}]
+			}]
+		}{
+			type: BulletType
+			keepVelocity: false
+			lifetime: 90
+			speed: 1.5
+			collides: false
+			hitEffect: none
+			despawnEffect: none
+			velocityScaleRandMin: 0.3
+			angleOffset: 90
+			randomAngleOffset: 20
+			parts: [{
+				type: RegionPart
+				name: circle
+				color: FFD37F
+				colorTo: FF3F3F00
+				layer: 149.85
+				outline: false
+				xScl: 0.05
+				yScl: 0.05
+				moves: [{
+					gx: -0.05
+					gy: -0.05
+					progress: life
+				}{
+					x: 12
+					progress: {
+						type: life
+						ops: [{
+							op: curve
+							interp: slope
+						}{
+							op: curve
+							interp: sine
+						}]
+					}
+				}]
+			}]
+		}]
+	}
+}]
+parts: [{
+	type: RegionPart
+	name: virtuality-entropy
+	layer: 150
+	outline: false
+}{
+	type: RegionPart
+	name: virtuality-circle-blurry
+	outline: false
+	color: 000000BF
+	layer: 106
+	xScl: 3.5
+	yScl: 3.5
+}]

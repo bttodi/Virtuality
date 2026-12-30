@@ -1,0 +1,146 @@
+hideDatabase: true
+type: missile
+lifetime: 240
+health: 750
+speed: 0
+rotateSpeed: 0
+physics: false
+bounded: false
+faceTarget: false
+targetable: false
+hittable: false
+drawCell: false
+groundLayer: -1
+createScorch: false
+deathSound: none
+deathExplosionEffect: none
+clipSize: 1024
+parts: [{
+	type: RegionPart
+	outline: false
+	layer: 219.9
+	name: virtuality-square
+	xScl: 120
+	yScl: 67.5
+	color: FFFFFF00
+	colorTo: FFFFFF
+	progress: life
+}{
+	type: RegionPart
+	outline: false
+	name: virtuality-tv
+	color: FFFFFF00
+	colorTo: FFFFFF
+	layer: 219.9
+	progress: {
+		type: life
+		op: compress
+		start: 0
+		end: 0.25
+	}
+	moves: [{
+		gx: -2
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 4
+			}{
+				op: compress
+				start: 0
+				end: 0.0000000001
+			}]
+		}
+	}{
+		gx: 2
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 4
+			}{
+				op: compress
+				start: 0.5
+				end: 0.50000000001
+			}]
+		}
+	}{
+		gx: -1
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 7
+			}{
+				op: compress
+				start: 0
+				end: 0.0000000001
+			}]
+		}
+	}{
+		gx: 1
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 7
+			}{
+				op: compress
+				start: 0.5
+				end: 0.50000000001
+			}]
+		}
+	}{
+		gy: -2
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 3
+			}{
+				op: compress
+				start: 0
+				end: 0.0000000001
+			}]
+		}
+	}{
+		gy: 2
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 3
+			}{
+				op: compress
+				start: 0.5
+				end: 0.50000000001
+			}]
+		}
+	}{
+		gy: -2
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 11
+			}{
+				op: compress
+				start: 0
+				end: 0.0000000001
+			}]
+		}
+	}{
+		gy: 2
+		progress: {
+			type: time
+			ops: [{
+				op: loop
+				time: 11
+			}{
+				op: compress
+				start: 0.5
+				end: 0.50000000001
+			}]
+		}
+	}]
+}]
