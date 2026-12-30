@@ -38,7 +38,7 @@ weapons: [{
 	bullet: {
 		type: BasicBulletType
 		collidesTiles: false
-		damage: 8
+		damage: 7
 		keepVelocity: false
 		speed: 8
 		lifetime: 40
