@@ -1,3 +1,4 @@
+outline: false
 hideDatabase: true
 research: {
 	parent: sector-1-candor

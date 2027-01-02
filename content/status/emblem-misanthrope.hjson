@@ -1,3 +1,4 @@
+outline: false
 hideDatabase: true
 research: {
 	parent: sector-4-misanthrope
